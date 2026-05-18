@@ -1,0 +1,37 @@
+fields:
+    change_language:
+        type: partial
+        path: $/swordbros/setting/models/swordbrossettingmodel/_change_language.php
+    name:
+        label: event.fields.name
+        span: auto
+        type: text
+    description:
+        label: event.fields.description
+        span: auto
+        type: text
+    capacity:
+        label: event.fields.capacity
+        span: auto
+        type: number
+    maxevent:
+        label: event.fields.maxevent
+        span: auto
+        type: number
+    color:
+        label: event.fields.color
+        span: left
+        type: colorpicker
+    alert_email:
+        label: event.fields.alert_email
+        span: auto
+        type: email
+    thumb:
+        label: event.fields.thumb
+        type: fileupload
+        maxItems: 1
+        mode: image
+    status:
+        label: event.fields.status
+        span: left
+        type: switch

@@ -1,0 +1,79 @@
+
+{% if box.is_enabled %}
+{% set gallery = [] %}
+{% set galleryId = 'simple-gallery-' ~ random(1000, 9999) %}
+
+{# fileupload images #}
+{% for img in box.images %}
+    {% set gallery = gallery|merge([{
+        src: img.path,
+        thumb: img.path,
+        title: img.title,
+        description: img.description
+    }]) %}
+{% endfor %}
+
+{# repeater media images #}
+{% for item in box.images_media %}
+    {% if item.image %}
+        {% set src = item.image|media %}
+        {% set gallery = gallery|merge([{
+            src: src,
+            thumb: src,
+            title: item.title,
+            description: item.description
+        }]) %}
+    {% endif %}
+{% endfor %}
+<section class="content-section" {{ box.anchor_id ? 'id='~box.anchor_id }}>
+     <div class="container">
+        <div class="box-gallery">
+            {% if box.title %}
+                <h3 class="box-gallery__title">{{ box.title }}</h3>
+            {% endif %}
+
+            <div id="{{ galleryId }}" class="lightgallery">
+                <div class="row">
+                    {% for img in gallery %}
+                        <div class="col-6 col-md-3">
+                            <div class="gallery-item">
+                                <a href="{{ img.src }}"
+                                class="lg-item"
+                                data-src="{{ img.src }}"
+                                data-sub-html="{{ img.title }}{% if img.description %}<br>{{ img.description }}{% endif %}">
+                                    <img src="{{ img.thumb | resize(300,300) }}"
+                                        alt="{{ img.description }}"
+                                        class="lg-thumb">
+                                </a>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    {% put styles %}
+    <style>
+        .gallery-item {
+            margin-top: 20px;
+        }
+    </style>
+    {% endput %}
+    {% put scripts %}
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        lightGallery(document.getElementById('{{ galleryId }}'), {
+            selector: '.lg-item',
+            download: false,
+            zoom: true,
+            closable: true
+            
+        });
+    });
+    </script>
+    {% endput %}
+{% endif %}

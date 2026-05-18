@@ -1,0 +1,51 @@
+uuid: edcd102e-0525-4e4d-b07e-633ae6c18db6
+handle: Blog\Post
+type: stream
+name: Post
+drafts: true
+multisite: true
+
+customMessages:
+    buttonCreate: New Post
+
+primaryNavigation:
+    label: Blog
+    icon: octo-icon-file
+    iconSvg: modules/tailor/assets/images/blog-icon.svg
+    order: 95
+
+navigation:
+    label: Posts
+    icon: octo-icon-pencil
+    order: 100
+
+groups:
+    
+    # blocks_post:
+    #     name: Post With custom blocks
+    #     fields:
+    #         boxes_content:
+    #             label: Boxes Content
+    #             tab: Content           # Put the Editor on its own tab. It won't look good otherwise.
+    #             span: adaptive         # This makes sure the Boxes Editor looks good in Tailor.
+    #             type: boxes            # This loads the Boxes Editor.
+    #             partialContexts:
+    #                 - blog
+
+    #         _blog_post_content:
+    #             type: mixin
+    #             source: Fields\BlogContent
+            
+    regular_post:
+        name: Regular Post
+        fields:
+            content:
+                tab: Edit
+                label: Content
+                type: richeditor
+                span: adaptive
+
+            _blog_post_content:
+                type: mixin
+                source: Fields\BlogContent
+

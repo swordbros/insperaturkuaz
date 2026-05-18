@@ -1,0 +1,101 @@
+uuid: 4d7fd1e4-85f2-48f5-947e-92819fc8664b
+handle: Fields\BlogContent
+type: mixin
+name: Blog Post Content
+
+fields:
+    banner:
+        tab: Manage
+        label: Banner
+        type: fileupload
+        mode: image
+        maxFiles: 1
+
+    author:
+        tab: Manage
+        label: Author
+        commentAbove: 'Select the author for this blog post'
+        type: entries
+        maxItems: 1
+        source: Blog\Author
+
+    categories:
+        tab: Manage
+        label: Categories
+        commentAbove: 'Select categories the blog post belongs to'
+        type: entries
+        source: Blog\Category
+
+    featured_text:
+        tab: Featured
+        label: Featured Text
+        type: textarea
+        size: small
+
+    gallery:
+        label: Gallery
+        type: fileupload
+        mode: image
+        span: adaptive
+        tab: Gallery
+
+    gallery_media:
+        label: Media
+        type: mediafinder
+        mode: image
+        span: adaptive
+        tab: Media
+    
+    fonts_color:
+        span: auto
+        type: balloon-selector
+        label: box.intro.name.slides.fonts_color
+        default: dark
+        tab: box.mixin_background.background_overlay.label
+        options:
+            dark: Dark
+            light: Light
+
+    background_overlay:
+        span: auto
+        label: box.mixin_background.background_overlay.label
+        type: dropdown
+        emptyOption: box.mixin_background.inner_content_overlay.emptyOption
+        tab: box.mixin_background.background_overlay.label
+        options:
+            dark: box.mixin_background.background_overlay.options.dark
+            light: box.mixin_background.background_overlay.options.light
+            custom: box.mixin_background.background_overlay.options.custom
+
+    custom_overlay:
+        span: auto
+        label: box.mixin_background.custom_overlay.label
+        type: nestedform
+        tab: box.mixin_background.background_overlay.label
+        trigger:
+            action: show
+            field: background_overlay
+            condition: value[custom]
+        form:
+            fields:
+                start_color:
+                    type: colorpicker
+                    availableColors: ["#F4F3F2"]
+                    span: auto
+                end_color:
+                    type: colorpicker
+                    availableColors: ["#DDFA80"]
+                    span: auto
+                    comment: box.mixin_background.fields.end_color.comment
+                direction:
+                    type: dropdown
+                    options:
+                        horizontal: box.mixin_background.fields.direction.options.horizontal
+                        vertical: box.mixin_background.fields.direction.options.vertical
+
+    background_overlay_opacity:
+        label: box.mixin_background.background_overlay_opacity.label
+        type: number
+        placeholder: 5
+        tab: box.mixin_background.background_overlay.label
+        span: auto

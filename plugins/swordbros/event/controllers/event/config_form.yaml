@@ -1,0 +1,15 @@
+name: Event
+form: $/swordbros/event/models/eventmodel/fields.yaml
+modelClass: Swordbros\Event\Models\EventModel
+defaultRedirect: swordbros/event/event
+permission: swordbros.event.event
+create:
+    redirect: 'swordbros/event/event/update/:id'
+    redirectClose: swordbros/event/event
+    permission: swordbros.event.event.create
+update:
+    redirect: swordbros/event/event
+    redirectClose: swordbros/event/event
+    permission: swordbros.event.event.update
+delete:
+    permission: swordbros.event.event.delete

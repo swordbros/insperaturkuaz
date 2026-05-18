@@ -1,0 +1,39 @@
+<header class="slider">
+	<div class="swiper-container slider-images">
+		<div class="swiper-wrapper">
+			{% set slides = box.slides | filter(i => not i.is_hidden) %}
+			{% for item in slides %}
+				{% if item.fonts_color == 'light' %}
+					<style>
+						.swiper-slide-{{loop.index}}{
+							--slider-text-color: #ffffff;
+						}
+					</style>
+				{% endif %}
+
+				<div class="swiper-slide swiper-slide-{{ loop.index }}
+						          {% if item.scope == 'mobile' %} _mobile{% elseif item.scope == 'desktop' %}_desktop{% endif %}">
+					{% partial 'boxes/parts/_background.htm' box=item %}
+
+					<div class="slider-texts -{{ item.title_position }}">
+						<div class="container-fluid text-content">
+							{% partial 'boxes/parts/_title.htm' box=item %}
+							{{ item.text | raw }}
+							{% partial 'boxes/parts/_button.htm' box=item %}
+						</div>
+					</div>
+				</div>
+			{% endfor %}
+		</div>
+	</div>
+	{% if slides | length %}
+		<div class="container-fluid slider-nav">
+			<div class="button-prev">
+				<i class="far fa-chevron-down"></i>
+			</div>
+			<div class="button-next">
+				<i class="far fa-chevron-up"></i>
+			</div>
+		</div>
+	{% endif %}
+</header>

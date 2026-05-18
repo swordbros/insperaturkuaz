@@ -1,0 +1,30 @@
+
+tabs:
+    fields:
+        update_frequency:
+            label: swordbross.settings.update_frequency
+            type: number
+            tab: swordbross.settings.apisettings
+            default: 24
+            span: auto
+        api_url:
+            label: swordbross.settings.api_url
+            type: text
+            tab: swordbross.settings.apisettings
+            span: auto
+
+        api_username:
+            label: swordbross.settings.api_user
+            type: text
+            tab: swordbross.settings.apisettings
+            span: auto
+
+        api_password:
+            label: swordbross.settings.api_password
+            type: text
+            tab: swordbross.settings.apisettings
+            span: auto
+        test_account_button:
+            type: partial
+            tab: swordbross.settings.apisettings
+            path: $/swordbros/fluentcrm/models/swordbrosfluentcrmmodel/_test_account_button

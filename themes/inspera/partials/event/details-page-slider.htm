@@ -1,0 +1,39 @@
+{% set thumbs = [] %}
+<div class="right-half double-slider-wrapper" data-scroll data-scroll-speed="1">
+	<div class="swiper eventSwiper">
+		<div class="swiper-wrapper">
+			{% for slide in galleryItems %}
+				<div class="swiper-slide">
+					{% set thumbs = thumbs|merge({ (loop.index0): {
+						'webp': {
+							'1x': slide.getThumb(636, 477, {'mode': 'crop', 'extension': 'webp'}),
+							'2x': slide.getThumb(636 * 2, 477 * 2, {'mode': 'crop', 'extension': 'webp'}),
+						},
+						'jpg': {
+							'1x': slide.getThumb(636, 477, {'mode': 'crop', 'extension': 'jpg'}),
+							'2x': slide.getThumb(636 * 2, 477 * 2, {'mode': 'crop', 'extension': 'jpg'}),
+						} 
+					}}) %}
+					{% partial 'event/thumb' thumbs=thumbs[loop.index0] alt=event.title %}
+				</div>
+			{% endfor %}
+		</div>
+	</div>
+	<div thumbsslider="" class="swiper eventSwiperNav">
+		<div class="swiper-wrapper">
+			{% for slide in galleryItems %}
+				<div class="swiper-slide">
+					{% partial 'event/thumb' thumbs=thumbs[loop.index0] alt=event.title %}
+				</div>
+			{% endfor %}
+		</div>
+	</div>
+	<div class="container-fluid double-slider-nav">
+		<div class="button-prev">
+			<i class="far fa-chevron-left"></i>
+		</div>
+		<div class="button-next">
+			<i class="far fa-chevron-right"></i>
+		</div>
+	</div>
+</div>

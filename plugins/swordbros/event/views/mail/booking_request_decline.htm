@@ -1,0 +1,33 @@
+subject = "Booking declined"
+description = "Notify admins of a new sign up"
+layout = "customer"
+==
+Merhaba {{ first_name }} {{ last_name }},
+
+<strong>{{ event.title }}</strong> etkinliği için rezervasyon talebiniz kabul edilmemiştir!.
+
+Aşağıda rezervasyon detaylarınızı bulabilirsiniz:
+<table style="width:100%">
+  <tr><td>Etkinlik</td><td>{{ event.title }}</td></tr>
+  <tr><td>Açıklama</td><td>{{ event.short }}</td></tr>
+  <tr><td>Tarih</td><td>{{ event.start }}</td></tr>
+  <tr><td>Mekan</td><td>{{ event.zone.name }} Inspera Bodrum, Ortakent</td></tr>
+</table>
+
+Inspera olarak, kültür, sanat, gastronomi ve eğlenceyi bir araya getirerek canlı bir yaşam alanı sunmayı hedefliyoruz. Burada, etkileyici performanslar ve sanat sergilerinin yanı sıra, iki farklı gastronomi alanımızda gurme lezzetlerin tadını çıkarabilir veya benzersiz kitap mağazamız ve sanat akademimizle tanışabilirsiniz.
+
+Etkinliğinizden önce mekanımızın keyfini çıkarmak için erken gelmenizi tavsiye ederiz. Inspera’nın sunduğu her şeyi keşfetmek için, büyüleyici galeri sergilerinden dinlendirici ortak çalışma alanlarımıza kadar birçok fırsat sizi bekliyor. İster sanat, ister lezzetler, isterseniz sadece ilham almak için burada olun, sizi ağırlamaktan büyük mutluluk duyuyoruz.
+
+Herhangi bir sorunuz veya ek bir talebiniz varsa, lütfen bizimle iletişime geçmekten çekinmeyin.
+
+Sizi Inspera Bodrum’da görmek için sabırsızlanıyoruz!
+
+Saygılarımızla,
+Inspera Ekibi
+
+<strong>Inspera Bodrum : {{ telephone }}</strong><br>
+<strong>Art Academy : 0 531 378 49 45</strong>
+
+<a href="{{ contact_url }}">İletişim İçin Tıklayınız</a>
+
+

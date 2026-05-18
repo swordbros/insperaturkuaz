@@ -1,0 +1,65 @@
+==
+<?php
+  function onStart()
+  {
+    $box = $this->controller->vars['box'] ?? null;
+    $data = $box->data;
+    $collections = $data['collections'];
+    if (!$box) return;
+    foreach ($collections as &$collection) {
+      $collection['title'] = "<{$collection['title_level']}>{$collection['title']}</{$collection['title_level']}>";
+      if (!isset($collection['links'])) continue;
+
+      $links = [];
+
+      foreach ($collection['links'] as $link) {
+        $image = null;
+        $resolver = \Cms\Classes\PageManager::resolve($link['reference'] ?? '');
+        if (isset($link['pic'])) {
+          $path = \Storage::disk('media')->path($link['pic']);
+          $image = \System\Classes\ResizeImages::resize($path, 662, 662, ['mode' => 'crop']);
+        }
+
+        $links[] = [
+          'title' => $resolver ? str_replace('- ', '', $resolver->title) : '',
+          'url' => $resolver ? $resolver->url : '',
+          'picture' => [
+            'path' => $image,
+            'title' => $link['pic_title'] ?? null
+          ]
+        ];
+      }
+      $collection['links'] = $links;
+    }
+
+    $this['collections'] = $collections;
+  }
+?>
+==
+{% if box.is_enabled %}
+  <script id="slider-template-{{ context.loop.index }}" type="text/x-template">
+    {% partial 'components/vue/art-collection-slider' %}
+  </script>
+  <section
+    class="
+      content-section
+      {{ box.no_bottom_spacing ? 'no-bottom-spacing' }}
+    "
+    {{ box.anchor_id ? 'id='~box.anchor_id }}
+  >
+    <div class="container">
+      {% for item in collections %}
+      <div
+        class="
+          row g-0 align-items-center
+          {{ loop.index is odd ? 'collection-row-odd' : 'collection-row-even' }}
+          art-slider
+        "
+        data-slider-template-id="slider-template-{{ context.loop.index }}"
+        data-item="{{ item|json_encode|e('html_attr') }}"
+      >
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}

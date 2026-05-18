@@ -1,0 +1,41 @@
+{% if mainMenu.items.count %}
+  {% set menuItems = mainMenu.items.toNested | filter(i => not i.is_hidden) %}
+{% endif %}
+
+{% if menuItems is not empty  %}
+  <div class="site-menu">
+    <ul>
+      {% for item in menuItems %}
+
+        <li class="nav-item {{ item.children.count ? 'dropdown' }}">
+          <a href="{{ item.reference | link }}" class="{{ item.children.count ? 'dropdown-link' }}">
+            <span class="{{ item.children.count ? 'dropdown-toggle' }}">
+              {{ item.title }}
+            </span>
+          </a>
+
+          {% if item.children.count %}
+            <ul class="dropdown-menu">
+              {% for child in item.children | filter(i => not i.is_hidden) %}
+                <li>
+                  <a
+                  class="
+                    dropdown-item
+                    {{ link(child.reference).isActive ? 'active' }}
+                  "
+                  href="{{ child.reference|link }}"
+                  {{ child.is_external ? 'target="_blank" '}}
+                  >
+                    {{ child.title }}
+                  </a>
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+
+        </li>
+      {% endfor %}
+    </ul>
+
+  </div>
+{% endif %}

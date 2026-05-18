@@ -1,0 +1,106 @@
+name: "box.title_with_button.name"
+handle: title_with_button
+labelFrom: box_title
+section: box.sections.sections
+icon: /themes/inspera/assets/images/box-thumbs/title-with-button.png
+
+form:
+  tabs:
+    defaultTab: box.defaultTab.content
+    fields:
+      box_title:
+        label: box.box_title.label
+        comment: box.box_title.comment
+        default: "box.title_with_button.name"
+
+      eyebrow_title:
+        label: box.title.eyebrow_title.label
+        type: text
+
+      title:
+        label: box.title.name
+        type: text
+
+      title_level:
+        label: box.title.title_level.label
+        type: dropdown
+        default: h2
+        options:
+          h1: H1
+          h2: H2
+          h3: H3
+          h4: H4
+          h5: H5
+          h6: H6
+
+      button_text:
+        label: box.mixin_button.button_text.label
+        type: text
+
+      button_link:
+        label: box.mixin_button.button_link.label
+        type: text
+
+      button_type:
+        label: box.mixin_button.button_type.label
+        type: dropdown
+        span: left
+        default: primary
+        options:
+          default: box.mixin_button.button_type.options.default
+          primary: box.mixin_button.button_type.options.primary
+          secondary: box.mixin_button.button_type.options.secondary
+          danger: box.mixin_button.button_type.options.danger
+          # text: box.mixin_button.button_type.options.text
+          link: box.mixin_button.button_type.options.link
+
+      button_size:
+        label: box.mixin_button.button_size.label
+        type: dropdown
+        span: right
+        default: medium
+        options:
+          medium: box.mixin_button.button_size.options.medium
+          # large: box.mixin_button.button_size.options.large
+          sm: box.mixin_button.button_size.options.small
+
+      button_width:
+        label: box.mixin_button.button_width.label
+        type: dropdown
+        span: left
+        emptyOption: box.mixin_button.button_width.emptyOption
+        options:
+          wide: box.mixin_button.button_width.wide
+
+      button_style:
+        label: box.mixin_button.button_style.label
+        type: balloon-selector
+        default: standard
+        span: right
+        options:
+          standard: box.mixin_button.button_style.standard
+          'fancy-hover': box.mixin_button.button_style.fancy
+
+      button_is_external:
+        label: box.mixin_button.button_is_external.label
+        type: switch
+        span: left
+
+      button_attributes:
+        label: box.mixin_button.button_attributes.label
+        type: textarea
+
+      button_align:
+        label: Button align
+        type: dropdown
+        span: left
+        default: center
+        options:
+          center: Center
+          right: Right
+
+      no-bottom-spacing-mixin:
+        type: mixin
+
+      anchor-mixin:
+        type: mixin

@@ -1,0 +1,35 @@
+{# Global Meta Tags #}
+{% placeholder meta default %}
+<title>{{ this.page.meta_title ?: placeholder('pageTitle') }}</title>
+<meta name="description" content="{{ this.page.meta_description }}">
+{% endplaceholder %}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="author" content="SwordBros">
+<meta name="generator" content="October CMS">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link
+rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!--link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Unica+One&display=swap" rel="stylesheet"-->
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald&family=Poppins:ital,wght@0,400;0,600;1,300;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link
+rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<!-- Google Tag Manager -->
+{% if this.request.getHost == 'www.insperabodrum.com' %}
+	<script>
+		(function (w, d, s, l, i) {
+w[l] = w[l] || [];
+w[l].push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+var f = d.getElementsByTagName(s)[0],
+j = d.createElement(s),
+dl = l != 'dataLayer' ? '&l=' + l : '';
+j.async = true;
+j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+f.parentNode.insertBefore(j, f);
+})(window, document, 'script', 'dataLayer', 'GTM-PPFGLFZW');
+	</script>
+{% endif %}
+<!-- End Google Tag Manager -->

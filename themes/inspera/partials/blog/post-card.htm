@@ -1,0 +1,40 @@
+{% set url = 'blog/post'|page({ slug: post.slug, id: post.id }) %}
+
+<div class="blog-post">
+  <figure data-scroll data-scroll-speed="-1">
+    <a href="{{ url }}" class="custom-link">
+      {% if post.banner %}
+        <img src="{{ post.banner.getThumb(589, 380, {'mode': 'crop'}) }}" alt="{{ post.title }}">
+      {% else %}
+        <img src="partial('helpers/random-stock-image')" alt="{{ post.title }}">
+      {% endif %}
+    </a>
+  </figure>
+  <div class="content-box">
+    <small>
+      {{ post.published_at_date|date('d M Y') }}
+    </small>
+    <h3>
+      {{ post.title }}
+    </h3>
+    {% if post.categories %}
+      <div class="blog-post-categories">
+        <ul class="list-inline">
+          {% for category in post.categories %}
+            <li class="list-inline-item">
+              &mdash; <a href="{{ 'blog/category'|page({ slug: category.slug, id: category.id }) }}">
+                {{ category.title }}
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+    <p>
+      {{ post.featured_text }}
+    </p>
+    <a href="{{ url }}" class="custom-link">
+      {{ 'Continue reading' |_ }}
+    </a>
+  </div>
+</div>

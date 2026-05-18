@@ -1,0 +1,54 @@
+name: box.art_collections.name
+handle: collections
+labelFrom: box_title
+section: box.sections.sections
+icon: /themes/inspera/assets/images/box-thumbs/art-collections.png
+
+form:
+  tabs:
+    defaultTab: box.accordion.defaultTab
+    fields:
+      box_title:
+        label: box.box_title.label
+        comment: box.box_title.comment
+        default: box.art_collections.name
+      
+      collections:
+        type: repeater
+        prompt: box.art_collections.collections.prompt
+        label: box.art_collections.collections.label 
+        form:
+          fields:
+            title-mixin:
+              type: mixin
+
+            links:
+              type: repeater
+              prompt: box.art_collections.collections.links.prompt 
+              label: box.art_collections.collections.links.label 
+              form: 
+                fields:
+                  reference:
+                    label: box.art_collections.collections.links.item_title.label
+                    type: pagefinder
+                    singleMode: true
+                  pic:
+                    type: mediafinder
+                    mode: image
+                    label:  box.art_collections.collections.pic.label
+                  pic_title: 
+                    label: box.art_collections.collections.pic_title.label
+
+      no-bottom-spacing-mixin:
+        type: mixin
+        
+      anchor-mixin:
+        type: mixin
+
+
+            
+
+
+     
+
+    

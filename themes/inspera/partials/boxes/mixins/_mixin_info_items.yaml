@@ -1,0 +1,22 @@
+handle: infoitems-mixin
+mixin:
+  info_items:
+    label: box.half_bg_cta.info_items.label
+    type: repeater
+    prompt: box.half_bg_cta.info_items.prompt 
+    form: 
+      fields:
+        icon:
+          label: box.half_bg_cta.info_items.icon.label
+          type: mediafinder
+          mode: image
+        title: 
+          label: box.half_bg_cta.info_items.title.label
+        tinytext-mixin:
+          type: mixin
+        link_text:
+          label: box.half_bg_cta.info_items.link_text.label
+          span: auto
+        link: 
+          label: box.half_bg_cta.info_items.link.label
+          span: auto

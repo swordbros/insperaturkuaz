@@ -1,0 +1,46 @@
+name: box.half_bg_cta.name
+handle: half-bg-cta
+labelFrom: box_title
+section: box.sections.sections
+icon: /themes/inspera/assets/images/box-thumbs/half-bg.png
+
+form:
+  tabs:
+    defaultTab: box.defaultTab.content
+    fields:
+      box_title:
+        label: box.box_title.label
+        comment: box.box_title.comment
+        default: box.half_bg_cta.name
+      
+      picture:
+        label: box.mixin_image.picture.label
+        type: mediafinder
+        mode: image
+
+      picture_alt:
+        label: box.half_bg_cta.picture_alt.label
+
+      title-mixin:
+        type: mixin
+      
+      tinytext-mixin:
+        type: mixin
+
+      picture_tiles:
+        label: box.half_bg_cta.picture_tiles.label
+        type: repeater
+        form: 
+          fields:
+            pic:
+              label: box.half_bg_cta.picture_tiles.pic.label
+              type: mediafinder
+              mode: image
+            title: 
+              label: box.half_bg_cta.picture_tiles.title.label
+      
+      infoitems-mixin:
+        type: mixin
+      
+      anchor-mixin:
+        type: mixin

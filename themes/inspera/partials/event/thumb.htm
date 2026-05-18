@@ -1,0 +1,10 @@
+<picture class="img">    
+    <source 
+        type="image/webp"
+        srcset="{{ thumbs.webp['1x'] }} 1x, {{ thumbs.webp['2x'] }} 2x">
+    <source 
+        type="image/jpeg"
+        srcset="{{ thumbs.jpg['1x'] }} 1x, {{ thumbs.jpg['2x'] }} 2x">
+
+    <img src="{{ thumbs.jpg['1x'] }}" alt="{{ alt }}">
+</picture>

@@ -1,0 +1,24 @@
+modelClass: Swordbros\Qr\Models\Qrcodes
+
+list:
+    columns:
+        id:
+            label: Kayıt ID
+        qrcode_view:
+            label: Qr
+            type: partial
+            path: qrcode_view
+            sortable: false
+        qrcode_url:
+            label: Qr Code URL
+            type: partial
+            path: qrcode_url
+        redirect_url:
+            label: Yönlendirme URL
+
+        created_at:
+            label: Tarih
+            type: datetime
+toolbar:
+    buttons: list_toolbar
+recordUrl: 'swordbros/qr/qrcodes/update/:id'

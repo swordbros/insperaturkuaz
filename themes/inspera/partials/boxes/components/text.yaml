@@ -1,0 +1,35 @@
+name: box.text.name
+handle: nested-text
+labelFrom: box_title
+section: box.section.base_components
+icon: /plugins/offline/boxes/assets/img/boxes/text.svg
+contexts: 
+  - nested-boxes
+  - blog
+validation:
+  rules:
+    text:
+      - required
+form:
+  tabs:
+    defaultTab: box.text.defaultTab
+    fields:
+
+      box_title:
+        label: box.box_title.label
+        comment: box.box_title.comment
+        default: box.text.name
+        
+      text:
+        label: box.text.fields.text.label
+        type: richeditor
+
+      
+      classes-mixin:
+        type: mixin
+
+      margin-mixin:
+        type: mixin
+
+      anchor-mixin:
+        type: mixin

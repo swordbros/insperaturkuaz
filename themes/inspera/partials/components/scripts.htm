@@ -1,0 +1,16 @@
+{% set scripts = [
+    'assets/js/jquery.min.js',
+    'assets/js/bootstrap.min.js',
+    'assets/js/locomotive-scroll.min.js',
+    'assets/js/swiper.min.js',
+    'assets/js/lightgallery.min.js',
+    'assets/js/lg-zoom.min.js',
+    'assets/js/events.js'
+  ] %}
+
+{% set scripts = scripts | merge(['assets/js/base-scripts.js']) %}
+
+<script src="{{ scripts | theme }}"></script>
+
+{% framework extras %}
+{% scripts %}

@@ -1,0 +1,13 @@
+url = "/events"
+layout = "default"
+title = "Events"
+
+[eventSearch]
+==
+{#% if events is empty %}
+    {{ 'There are no events matching your request'|_ }}
+{% endif %#}
+
+<section class="section">
+  <div id="events-list"></div>
+</section>

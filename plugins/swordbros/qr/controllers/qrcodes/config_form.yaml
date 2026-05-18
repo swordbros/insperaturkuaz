@@ -1,0 +1,26 @@
+modelClass: Swordbros\Qr\Models\Qrcodes
+form:
+    fields:
+        qrcode_url:
+            label: Qr Code URL bilgisi
+            type: text
+            span: full
+            required: true
+            comment: Websitenizde /qr sayfasına eklenecek url bilgisini giriniz özel karakter ve / girmeyiniz - ve _ karekterlerini kullanabilirsiniz. örnek "davetiye" gibi
+        redirect_url:
+            label: Nereye Yönlendirilecek
+            type: text
+            span: full
+            comment: Lütfen geçerli bir URL girin.
+            validation: url
+            required: true
+        error_description:
+            label: Hata Açıklaması
+            type: richeditor
+            size: large
+            span: full
+            comment: Yönelndirme işleminde hata meydana gelirse kullanıcılara gösterilecek hata açıklaması
+        qrcode_buttons:
+            label: Qr Code indir
+            type: partial
+            path: qrcode_buttons

@@ -1,0 +1,8 @@
+{% set header = box.data|merge({
+    'title': box.title ?: boxesPage.name,
+    'intro': box.description,
+    'background': box.background_image | media
+}) %}
+
+{% partial 'components/page-title' header=header %}
+

@@ -1,0 +1,9 @@
+handle: tinytext-mixin
+mixin:
+
+  text:
+    label: box.text.text.label
+    type: richeditor
+    toolbarButtons: bold|italic|underline|align|insertPageLink|fullscreen|formatUL|formatOL|clearFormatting|html
+    comment: text.comment
+    size: small

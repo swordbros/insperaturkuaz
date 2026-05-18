@@ -1,0 +1,19 @@
+columns:
+    thumb:
+        label: event.cols.thumb
+        type: image
+        mode: image
+    id:
+        label: event.cols.id
+        type: number
+        invisible: true
+        sortable: true
+        sortableDefault: DESC
+    title:
+        label: event.cols.title
+        type: text
+        searchable: true
+    start:
+        label: event.cols.start
+        type: date
+        format: d.m.Y

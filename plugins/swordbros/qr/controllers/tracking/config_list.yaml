@@ -1,0 +1,15 @@
+modelClass: Swordbros\Qr\Models\Tracking
+
+list:
+    columns:
+        user_ip:
+            label: IP Adresi
+        qrcode_url:
+            label: Qr Code URL
+            type: partial
+            path: qrcode_url
+        redirect_url:
+            label: Yönlendirme URL
+        created_at:
+            label: Tarih
+            type: datetime

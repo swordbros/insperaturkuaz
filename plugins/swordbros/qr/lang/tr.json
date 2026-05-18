@@ -1,0 +1,6 @@
+{
+    "qr.plugin.name": "QR Kod",
+    "qr.plugin.description": "Etkinlikler için QR Kodu Oluşturucu",
+    "qr.plugin.qrlist": "QR Kod Listesi",
+    "qr.plugin.tracking": "Takip"
+}

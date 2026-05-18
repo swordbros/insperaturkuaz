@@ -1,0 +1,20 @@
+<script>
+
+    oc.richEditorRegisterButton('insertEventContent', {
+        title: '<?= e(trans("event.plugin.insert_default_description")) ?>',
+        icon: '<i class="icon-star"></i>',
+        undo: true,
+        focus: true,
+        refreshOnCallback: true,
+        callback: function () {
+            this.html.insert($('#content').html());
+        }
+    });
+    oc.richEditorButtons.splice(0, 0, 'insertEventContent');
+
+</script>
+<template id="content"><?= swordbross_setting('event_description') ?></template>
+
+
+
+

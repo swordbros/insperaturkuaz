@@ -1,0 +1,55 @@
+{% if box.is_enabled %}
+<section
+    class="
+      content-section
+      {{ box.no_bottom_spacing ? 'no-bottom-spacing' }}
+    "
+    {{ box.anchor_id ? 'id='~box.anchor_id }}
+  >
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="title-button-wrapper{% if box.button_align == "right" %} justify-content-between{% endif %}">
+            {% partial 'boxes/parts/_section-title.htm' %}
+            <div class="button-wrapper"> 
+              {% partial 'boxes/parts/_button.htm' %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endif %}
+
+{% put styles %}
+<style>
+  .button-wrapper {
+    margin-bottom: 60px;
+  }
+
+  @media screen and (min-width: 992px) {
+    .title-button-wrapper {
+      display: flex;
+      padding-top: 31px;
+      align-items: center;
+    }
+
+    .title-button-wrapper.justify-content-between {
+      justify-content: space-between;
+    }
+    .title-button-wrapper .section-title {
+      position: relative;
+    }    
+    .title-button-wrapper .section-title .eyebrow {
+      position: absolute;
+      top: -31px;
+      left: 0;
+    }
+     .button-wrapper {
+      margin-bottom: 100px;
+    }
+  
+  }
+      
+</style>
+{% endput %}

@@ -1,0 +1,6 @@
+{
+    "qr.plugin.name": "QR Code",
+    "qr.plugin.description": "QR Code Generator for Events",
+    "qr.plugin.qrlist": "QR Code List",
+    "qr.plugin.tracking": "Tracking"
+}

@@ -1,0 +1,132 @@
+##
+url = "/blog/post/:slug/:id"
+layout = "default"
+title = "Display a Blog Post"
+meta_title = "{{ blog.title }} - Blog"
+
+[section post]
+handle = "Blog\Post"
+identifier = "id"
+
+[collection categories]
+handle = "Blog\Category"
+
+[collection posts]
+handle = "Blog\Post"
+
+[resources]
+vars[activeNavLink] = 'blog'
+==
+<?php
+function onEnd(){
+  $post = $this->components['post']->getPrimaryRecord();
+    if(!empty($post)){
+        $postClass = get_class($post);
+        $this['previousPost'] = $postClass::inSection('Blog\Post')
+        ->where('published_at_date', '<=', $post->published_at_date)
+        ->orderBy('published_at_date', 'desc')
+        ->first();
+        $this['nextPost'] = $postClass::inSection('Blog\Post')
+        ->where('published_at_date', '>', $post->published_at_date)
+        ->orderBy('published_at_date', 'asc')
+        ->first();
+    }
+}
+
+?>
+==
+{% if post is empty %}
+  {% do abort(404) %}
+{% elseif post.slug and post.slug != this.param.slug %}
+  {% do redirect(''|page({ slug: post.slug }), 301) %}
+{% endif %}
+
+{% set header = {
+  'title': post.title,
+  'intro': post.featured_text,
+  'background': post.banner.path,
+  'background_overlay': post.background_overlay,
+  'custom_overlay': post.custom_overlay,
+  'background_overlay_opacity': post.background_overlay_opacity,
+  'fonts_color': post.fonts_color
+} %}
+
+{% partial 'components/page-title' header=header %}
+
+<section class="content-section">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8">
+        <div class="blog-post">
+          {% if post.gallery.count %}
+            <figure data-scroll data-scroll-speed="-1">
+              <img src="{{ post.gallery[0].path }}" alt="{{ post.title }}">
+            </figure>
+          {% endif %}
+
+          <div class="content-box">
+            <small>
+              {{ post.published_at_date|date('d M Y') }}
+            </small>
+
+            {% if post.content_group == 'regular_post' %}
+              {{ post.content | content | raw }}
+            {% elseif post.content_group == 'blocks_post' %}
+              {{ post.boxes_content.render() | raw }}
+            {% endif %}
+
+            {#<ul class="posts-navigation">
+              {% if previousPost %}
+                <li class="page-item">
+                  <a class="page-link" href="{{ 'blog/post'|page({ slug: previousPost.slug, id: previousPost.id }) }}">
+                    {{ 'Prev Post'|_ }}: {{ previousPost.title }}
+                  </a>
+                </li>
+              {% endif %}
+              <li class="page-item"><a class="page-link" href="#">Next Post</a></li>
+            </ul>#}
+
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <aside class="sidebar">
+          {% partial 'blog/categories-widget' categories=categories %}
+
+          {% set recentPosts = posts.where('id', '!=', post.id).orderBy('published_at', 'desc').limit(4).get() %}
+          {% if recentPosts.count %}
+            {% partial 'blog/posts-widget' posts=recentPosts %}
+          {% endif %}
+
+          {% if post.gallery | length %}
+            <div class="widget">
+              <h6 class="widget-title">
+                {{ 'Gallery' |_ }}
+              </h6>
+              <ul class="widget-gallery">
+                {% for image in post.gallery %}
+                  <li>
+                    <a href="{{ image.path }}" data-fancybox>
+                      <img src="{{ image.path }}" alt="{{ image.title }}">
+                    </a>
+                  </li>
+                {% endfor %}
+              </ul>
+            </div>
+          {% endif %}
+        </aside>
+      </div>
+    </div>
+
+    {% set posts = [] %}
+    {% if previousPost %}
+      {% set posts = posts|merge([previousPost]) %}
+    {% endif %}
+    {% if nextPost %}
+      {% set posts = posts|merge([nextPost]) %}
+    {% endif %}
+
+    {% partial 'blog/featured-list' posts=posts %}
+  </div>
+</section>

@@ -1,0 +1,199 @@
+url = "/event/:seo_url/:id"
+layout = "default"
+title = "Event Detail"
+
+[eventDetail]
+==
+{% if event is empty %}
+  {% do abort(404) %}
+{% endif %}
+
+{% set breadcrumbs = {
+  ('Home'|_): ('home'|boxesPage),
+  ('Events'|_):('event/events'|page)
+} %}
+
+{% put meta %}
+  {% set title = event.meta_title | default(event.title) %}
+  {% set description = event.meta_description %}
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ description }}">
+  <meta property="og:title" content="{{ title }}"/>
+  {% if description %}
+    <meta property="og:description" content="{{ description }}"/>
+  {% endif %}
+{% endput %}
+
+<section class="section event-section">
+  <div class="container">
+
+    <div class="row">
+      <div class="col-lg-6">
+        <ul class="breadcrumbs">
+          {% for name, url in breadcrumbs %}
+            <li>
+              <a href="{{ url }}">
+                {{ name  }}
+              </a>
+            </li>
+            /
+          {% endfor %}
+          <li>{{ event.title }}</li>
+        </ul>
+
+        <div class="side-content left">
+          <small class="event-category">
+            {{ event.event_category.name }}
+          </small>
+          <h1 class="h2">
+            {{ event.title }}
+          </h1>
+          <p>
+            {{ event.short | raw }}
+          </p>
+          <table>
+            <tr>
+              <td>{{ 'Start'|_}}: </td>
+              <td>{{ event.start }}</td>
+            </tr>
+            <tr>
+              <td>{{ 'End'|_}}:  </td>
+              <td>{{ event.end }}</td>
+            </tr>
+            <tr>
+              <td>{{ 'Event Type'|_ }}: </td>
+              <td>{{ event.event_type.name }}</td>
+            </tr>
+            <tr>
+              <td>{{ 'Venue Name'|_ }}: </td>
+              <td>{{ event.event_zone.name }}</td>
+            </tr>
+            <tr>
+              <td>{{ 'Participation Fee'|_ }}: </td>
+              <td>{{ event.isPaid ? 'Paid'|_ : 'Free'|_ }}</td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="side-icon-list">
+          <ul style="display: none!important;">
+            <li>
+              <figure>
+                <img src="{{ 'assets/images/clock.png' | theme }}" alt="Opening times">
+              </figure>
+              <div class="content">
+                <div class="h5">
+                  {{ 'Opening times' |_ }}
+                </div>
+                <p>
+                  {{ 'From'|_ }} {{ carbon(event.start).formatLocalized('%d.%m') }}<br>
+                  {% for item in swordbrosSettings.working_hours %}
+                    {{ item.week_days }}: {{ item.time }}
+                    {{ not loop.last ? '<br>'|raw }}
+                  {% endfor %}
+                </p>
+              </div>
+            </li>
+          </ul>
+          {% if event.booking_url and event.isFuture %}
+            <a href="{{ event.booking_url }}" class="custom-button -primary" target="_blank">
+                {{ 'Book now'|_ }}
+            </a>
+
+          {% elseif event.isFuture %}
+            <a href="#booking-form" class="custom-button -primary">
+              {{ 'Book now'|_ }}
+            </a>
+          {% endif %}
+
+        </div>
+      </div>
+      <div class="col-lg-6">
+        {% set galleryItems = (event.images|default([]))|merge(event.thumb is not null ? [event.thumb] : []) %}
+        {% if galleryItems|length > 1 %}
+          {% partial 'event/details-page-slider' galleryItems=galleryItems %}
+        {% else %}
+          {% partial 'event/details-page-single-image' galleryItems=galleryItems %}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="content-section event-details">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <div class="event-description">
+          <h2 class="h3">
+            {{ 'Event Details'|_ }}
+          </h2>
+          {{ event.description | raw }}
+        </div>
+      </div>
+    </div>
+    <div class="card-divider"></div>
+    <div class="card-body card-lg" id="booking-form">
+      {% if event.booking_url and event.isFuture %}
+<!--        External booking link-->
+      {% elseif event.isFuture %}
+        {% partial 'event/booking-form' %}
+      {% endif %}
+    </div>
+    <div class="card-divider"></div>
+    <div class="card-lg">
+        {% partial 'event/comment-list' %}
+    </div>
+  </div>
+</section>
+
+
+{% put scripts %}
+  <script>
+    var swiperNav = new Swiper(".eventSwiperNav", {
+      //loop: true,
+      spaceBetween: 10,
+      slidesPerView: 4,
+      // freeMode: true,
+      watchSlidesProgress: true,
+    });
+
+    new Swiper(".eventSwiper", {
+      loop: true,
+      //spaceBetween: 10,
+      thumbs: {
+        swiper: swiperNav,
+      },
+      navigation: {
+        nextEl: '.button-next',
+        prevEl: '.button-prev',
+      },
+    });
+  </script>
+{% endput %}
+
+{% put styles %}
+  <style>
+    .event-section {
+      --event-type-background: {{ event.event_type.color }};
+    }
+    .eventSwiper2 {
+      height: 80%;
+      width: 100%;
+      overflow: hidden;
+    }
+    .eventSwiper {
+      height: 20%;
+      box-sizing: border-box;
+      padding: 10px 0;
+      overflow: hidden;
+    }
+    .eventSwiper .swiper-slide {
+      width: 25%;
+      height: 100%;
+    }
+    .eventSwiper2 .swiper-slide-thumb-active {
+      opacity: 1;
+    }
+  </style>
+{% endput %}

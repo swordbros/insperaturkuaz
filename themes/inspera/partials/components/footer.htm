@@ -1,0 +1,106 @@
+[section aboutFooterMenu]
+handle = "Site\Menus"
+identifier = "slug"
+value = "about-footer"
+==
+{% if aboutFooterMenu.items.count %}
+  {% set aboutMenuItems = aboutFooterMenu.items | filter(i => not i.is_hidden) %}
+{% endif %}
+
+<footer class="footer bg-light">
+
+  {% partial 'components/subscribe' %}
+
+  <div class="container">
+    <div class="row">
+
+      {% if aboutMenuItems is not empty  %}
+        <div class="col-lg-4 col-md-6">
+          <h6 class="widget-title">
+            {{ 'About Museum' |_ }}
+          </h6>
+          <ul class="footer-menu">
+            {% for item in aboutMenuItems %}
+              <li>
+                <a href="{{ item.reference|link }}">
+                  {{ item.title }}
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+
+      <div class="col-lg-4 col-md-6">
+        <h6 class="widget-title">
+          {{ 'Connect Us' |_ }}
+        </h6>
+        <ul class="social-media">
+         {# whatsapp? #}
+          {% if swordbrosSettings.social_x.url %}
+            <li>
+              <a href="{{ swordbrosSettings.social_x.url }}">
+                <i class="fab fa-twitter-x"></i>
+                {{ swordbrosSettings.social_x.title }}
+              </a>
+            </li>
+          {% endif %}
+          {% if swordbrosSettings.social_linkedin.url %}
+            <li>
+              <a href="{{ swordbrosSettings.social_linkedin.url }}">
+                <i class="fab fa-linkedin"></i>
+                {{ swordbrosSettings.social_linkedin.title }}
+              </a>
+            </li>
+          {% endif %}
+          {% if swordbrosSettings.social_instagram.url %}
+            <li>
+              <a href="{{ swordbrosSettings.social_instagram.url }}">
+                <i class="fab fa-instagram"></i>
+                {{ swordbrosSettings.social_instagram.title }}
+              </a>
+            </li>
+          {% endif %}
+          {% if swordbrosSettings.social_facebook.url %}
+            <li>
+              <a href="{{ swordbrosSettings.social_facebook.url }}">
+                <i class="fab fa-facebook-f"></i>
+                {{ swordbrosSettings.social_facebook.title }}
+              </a>
+            </li>
+          {% endif %}
+          {% if swordbrosSettings.social_youtube.url %}
+            <li>
+              <a href="{{ swordbrosSettings.social_youtube.url }}">
+                <i class="fab fa-youtube"></i>
+                {{ swordbrosSettings.social_youtube.title }}
+              </a>
+            </li>
+          {% endif %}
+        </ul>
+      </div>
+
+      <div class="col-lg-4">
+        <h6 class="widget-title">
+          {{ 'Visit Us Now' |_ }}
+        </h6>
+        <address class="address">
+          {{ swordbrosSettings.address | raw }} <br>
+          {% if swordbrosSettings.telephone %}
+            <i class="fas fa-info-circle"></i>
+            <a href="tel:{{ swordbrosSettings.telephone }}">
+              {{ swordbrosSettings.telephone }}
+            </a>
+          {% endif %}
+        </address>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container text-center">
+      <span class="copyright">
+        © {{ 'now'|date('Y') }} / {{ 'Inspera Bodrum  | Frame Bodrum İş. Yön. ve Tic. A.Ş.'|_}}
+      </span>
+    </div>
+  </div>
+</footer>

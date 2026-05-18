@@ -1,0 +1,215 @@
+# ===================================
+#  Field Definitions
+# ===================================
+fields:
+    change_language:
+        type: partial
+        path: $/swordbros/setting/models/swordbrossettingmodel/_change_language.php
+    hint:
+        type: hint
+        mode: tip
+        label: bu alandaki ayarlar booking sistemi için geçerlidir.
+tabs:
+    fields:
+        address:
+            tab: event.tab.business_settings
+            label: swordbross.settings.address
+            type: text
+            comment: Store Address
+        email:
+            tab: event.tab.business_settings
+            label: swordbross.settings.email
+            type: text
+            comment: Store email
+        telephone:
+            tab: event.tab.business_settings
+            label: swordbross.settings.telephone
+            type: text
+            comment: Store telephone
+        whatsapp:
+            tab: event.tab.business_settings
+            label: swordbross.settings.whatsapp
+            type: text
+            comment: Store whatsapp
+        opening_time:
+            tab: event.tab.business_settings
+            label: swordbross.settings.opening_time
+            type: text
+            comment: Store opening_time
+        closing_time:
+            tab: event.tab.business_settings
+            label: swordbross.settings.closing_time
+            type: text
+            comment: Store closing_time
+
+        panel_intro:
+            tab: event.tab.business_settings
+            label: swordbross.settings.panel_intro_text
+            type: richeditor
+            span: auto
+        welcome_image:
+            tab: event.tab.business_settings
+            label: swordbross.settings.welcome_image
+            type: mediafinder
+            span: auto
+        working_hours:
+            tab: event.tab.business_settings
+            label: swordbross.settings.opening_time
+            type: repeater
+            form:
+                fields:
+                    week_days:
+                        label: swordbross.settings.opening_time_days
+                        span: auto
+                    time:
+                        label: swordbross.settings.opening_time_time
+                        span: auto
+        map_url:
+            tab: event.tab.business_settings
+            label: swordbross.settings.map_url
+            type: text
+            comment:  Store Google Map Url
+        copyright:
+            tab: event.tab.business_settings
+            label: swordbross.settings.copyright
+            type: text
+            comment:  Store copyright
+        alert_emails:
+            tab: event.tab.email_settings
+            label: swordbross.settings.alert_emails
+            type: email
+            comment:  You can separate emails with ";"
+        create_user_booking_request:
+            tab: event.tab.business_settings
+            label: swordbross.settings.create_user_booking_request
+            type: switch
+            comment: Create a user for appointment requests?
+        social_x:
+            tab: event.tab.social
+            type: nestedform
+            form:
+                fields:
+                    url:
+                        label: swordbross.settings.social_x
+                        type: text
+                        comment: X url
+                        span: auto
+                    title:
+                        label: swordbross.settings.social_x.title
+                        type: text
+                        comment: X title
+                        span: auto
+        social_linkedin:
+            tab: event.tab.social
+            type: nestedform
+            form:
+                fields:
+                    url:
+                        label: swordbross.settings.social_likedin
+                        type: text
+                        comment: Linkedin url
+                        span: auto
+                    title:
+                        label: swordbross.settings.social_linkedin.title
+                        type: text
+                        comment: Linkedin title
+                        span: auto
+        social_instagram:
+            tab: event.tab.social
+            type: nestedform
+            form:
+                fields:
+                    url:
+                        label: swordbross.settings.social_instagram
+                        type: text
+                        comment: Instagram url
+                        span: auto
+                    title:
+                        label: swordbross.settings.social_instagram.title
+                        type: text
+                        comment: Instagram title
+                        span: auto
+        social_facebook:
+            tab: event.tab.social
+            type: nestedform
+            form:
+                fields:
+                    url:
+                        label: swordbross.settings.social_facebook
+                        type: text
+                        comment: Facebook url
+                        span: auto
+                    title:
+                        label: swordbross.settings.social_facebook.title
+                        type: text
+                        comment: Facebook title
+                        span: auto
+        social_youtube:
+            tab: event.tab.social
+            type: nestedform
+            form:
+                fields:
+                    url:
+                        label: swordbross.settings.social_youtube
+                        type: text
+                        comment: Youtube url
+                        span: auto
+                    title:
+                        label: swordbross.settings.social_youtube.title
+                        type: text
+                        comment: Youtube title
+                        span: auto
+        event_description:
+            tab: event.tab.event_description
+            label: swordbross.settings.event_description
+            type: codeeditor
+            comment: Event Description
+        newsletter_thankyou:
+            tab: event.tab.newsletter_thankyou
+            label: Thank you for subscription text
+            type: textarea
+        booking_email_created:
+            tab: event.tab.booking_emails
+            label: Booking Created
+            emptyOption: 'Select One'
+            commentAbove: 'Select the template for this status'
+            type: recordfinder
+            maxItems: 1
+            list: $/swordbros/setting/models/swordbrossettingmodel/templatefinder.yaml
+            nameFrom: code
+        booking_email_pending:
+            tab: event.tab.booking_emails
+            label: Booking Pending
+            emptyOption: 'Select One'
+            commentAbove: 'Select the template for this status'
+            type: recordfinder
+            maxItems: 1
+            list: $/swordbros/setting/models/swordbrossettingmodel/templatefinder.yaml
+            nameFrom: code
+        booking_email_approved:
+            tab: event.tab.booking_emails
+            label: Booking Approved
+            emptyOption: 'Select One'
+            commentAbove: 'Select the template for this status'
+            type: recordfinder
+            maxItems: 1
+            list: $/swordbros/setting/models/swordbrossettingmodel/templatefinder.yaml
+            nameFrom: code
+        booking_email_rejected:
+            tab: event.tab.booking_emails
+            label: Booking Rejected
+            emptyOption: 'Select One'
+            commentAbove: 'Select the template for this status'
+            type: recordfinder
+            maxItems: 1
+            list: $/swordbros/setting/models/swordbrossettingmodel/templatefinder.yaml
+            nameFrom: code
+        booking_email_canceled:
+            tab: event.tab.booking_emails
+            label: Booking Canceled
+            emptyOption: 'Select One'
+            commentAbove: 'Select the template for this status'
+            type: recordfinder
+            maxItems: 1
+            list: $/swordbros/setting/models/swordbrossettingmodel/templatefinder.yaml
+            nameFrom: code

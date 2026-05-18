@@ -1,0 +1,14 @@
+list: $/swordbros/event/models/eventcategorymodel/columns.yaml
+filter: $/swordbros/event/models/eventcategorymodel/scopes.yaml
+modelClass: Swordbros\Event\Models\EventCategoryModel
+title: Category
+noRecordsMessage: 'backend::lang.list.no_records'
+showSetup: true
+showCheckboxes: true
+recordsPerPage: 20
+toolbar:
+    buttons: list_toolbar
+    search:
+        prompt: 'backend::lang.list.search_prompt'
+recordUrl: 'swordbros/event/eventcategory/update/:id'
+

@@ -1,0 +1,15 @@
+<div class="right-half" data-scroll data-scroll-speed="1">
+	{% for slide in galleryItems %}
+		{% set thumbs = {
+			'webp': {
+				'1x': slide.getThumb(636, 477, {'mode': 'crop', 'extension': 'webp'}),
+				'2x': slide.getThumb(636 * 2, 477 * 2, {'mode': 'crop', 'extension': 'webp'}),
+			},
+			'jpg': {
+				'1x': slide.getThumb(636, 477, {'mode': 'crop', 'extension': 'jpg'}),
+				'2x': slide.getThumb(636 * 2, 477 * 2, {'mode': 'crop', 'extension': 'jpg'}),
+			} 
+		} %}
+		{% partial 'event/thumb' thumbs=thumbs alt=event.title %}
+	{% endfor %}
+</div>

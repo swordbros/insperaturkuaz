@@ -1,0 +1,48 @@
+name: box.gallery.name
+labelFrom: box_title
+section: box.sections.sections
+handle: gallery
+
+form:
+  tabs:
+    defaultTab: box.quotes.defaultTab
+    fields:
+
+      box_title:
+        label: box.box_title.label
+        comment: box.box_title.comment
+        default: box.gallery.name
+
+      title:
+        label: Title
+        type: text
+        span: auto
+        comment: box.gallery.title.comment
+
+      images:
+        label: Uploaded images
+        comment: box.gallery.images.comment
+        type: fileupload
+        mode: image
+        useCaption: true
+
+      images_media:
+        label: Media library images
+        comment: box.gallery.images_media.comment
+        type: repeater
+        form:
+          fields:
+            image:
+              label: Image
+              type: mediafinder
+              mode: image
+            title:
+              label: Title
+              type: text
+            description:
+              label: Description
+              type: textarea
+              size: small
+              
+      anchor-mixin:
+        type: mixin

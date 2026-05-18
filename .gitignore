@@ -1,0 +1,73 @@
+# Common
+composer.phar
+.DS_Store
+.idea
+.env
+.env.*.php
+.env.php
+auth.json
+php_errors.log
+nginx-error.log
+nginx-access.log
+nginx-ssl.access.log
+nginx-ssl.error.log
+php-errors.log
+sftp-config.json
+.ftpconfig
+.vscode/
+selenium.php
+composer.lock
+package-lock.json
+node_modules
+_ide_helper.php
+.phpunit.result.cache
+nbproject
+.phpstorm.meta.php
+
+# Project
+/themes/wandau/
+
+# Deploy archives & local backups
+storage.zip
+themes/**/assets.zip
+plugins/**/*.zip
+*.sql
+*.sql.gz
+*.tar.gz
+*.7z
+
+# Runtime storage (uploads, CMS media, cache, logs)
+/storage/app/uploads/*
+!/storage/app/uploads/.gitignore
+!/storage/app/uploads/public/
+/storage/app/uploads/public/*
+!/storage/app/uploads/public/.gitignore
+/storage/app/media/*
+!/storage/app/media/.gitignore
+/storage/app/resources/*
+!/storage/app/resources/.gitignore
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/logs/*
+/storage/temp/*
+/storage/cms/cache/*
+/storage/cms/combiner/*
+/storage/cms/twig/*
+
+# Large theme / media binaries (deploy via backup or CDN)
+/themes/turkuaz/assets/images/
+/plugins/turkuaz/page/assets/section-bg/
+/themes/*/assets/images/stock/
+/themes/*/assets/fonts/fa-*.svg
+**/*.css.map
+
+# Video
+*.mp4
+*.mov
+*.avi
+*.mkv
+
+# Large raster images
+*.psd
+**/uploaded-files/

@@ -1,0 +1,42 @@
+{% if box.is_enabled %}
+  <section class="content-section" {{ box.anchor_id ? 'id='~box.anchor_id }}>
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-12">
+          {% partial 'boxes/parts/_section-title.htm' %}
+        </div>
+        <div class="col-12">
+          <div class="image-box-carousel">
+            <div class="swiper-wrapper">   
+              {% for item in box.slider %}
+                {% if item.link %}
+                  {% set url = item.link %}
+                {% elseif item.reference %}
+                  {% set url = link(item.reference).url %}
+                {% endif %}
+
+                <div class="swiper-slide">
+                  <figure>
+                    <img src="{{ item.pic | media | resize(350, 471, {'mode': 'crop'})}}" alt="{{ item.pic_title }}">
+                  </figure>
+                  {% if item.title or item.link %}
+                    <div class="content-box">
+                      <h3 class="h4">
+                        {{ item.title }}
+                      </h3>
+                      {% if url %}
+                        <a href="{{ url }}" class="custom-link" {{ item.is_external_link ? 'target=blank' }}>
+                          {{ 'Read More' | _ }}
+                        </a>
+                      {% endif %}
+                    </div>
+                  {% endif %}
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endif %}

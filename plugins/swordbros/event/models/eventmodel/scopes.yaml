@@ -1,0 +1,16 @@
+# ===================================
+# Filter Scope Definitions
+# ===================================
+
+scopes:
+    start:
+        label: event.scopes.start_date
+        type: date
+        conditions:
+            between: start >= ':after' AND start <= ':before'
+
+    end:
+        label: event.scopes.end_date
+        type: date
+        conditions:
+            between: end >= :after AND end <= :before

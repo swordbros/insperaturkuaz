@@ -1,0 +1,6 @@
+{
+    "qr.plugin.name": "Генератор QR-кодов",
+    "qr.plugin.description": "Генератор QR-кодов для событий",
+    "qr.plugin.qrlist": "Список QR-кодов",
+    "qr.plugin.tracking":"Отслеживание"
+}

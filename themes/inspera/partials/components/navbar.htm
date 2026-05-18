@@ -1,0 +1,64 @@
+<nav class="navbar">
+
+  <div class="logo">
+    <a href="{{ 'home' | boxesPage }}">
+      <img src="{{ app_logo }}" alt="{{ app_name }}">
+    </a>
+  </div>
+
+  {% if cachedTopNav %}
+    {{ cachedTopNav | raw }}
+  {% endif %}
+
+  <div class="dropdown custom-menu">
+    <button class="btn btn-outline-secondary dropdown-toggle" type="button" id="siteDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+      {{ this.site.name }}
+    </button>
+    <ul class="dropdown-menu border rounded-2" aria-labelledby="siteDropdown">
+      {% for site in sitePicker.sites | filter(i => this.site.code != i.code) %}
+        <li>
+          <a class="dropdown-item" href="{{ site.url }}">
+            {{ site.name }}
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  {% if user %}
+    <div class="user-button">
+      <a href="{{ 'account/account' | page }}" title="{{ 'Profile' |_ }}">
+        <i class="far fa-user"></i>
+      </a>
+    </div>
+  {% else %}
+    <div class="user-button">
+      <a href="{{ 'account/login' | page }}" title="{{ 'Login' |_ }}">
+        <i class="far fa-user"></i>
+      </a>
+    </div>
+  {% endif %}
+  <div class="search-button">
+    <i class="far fa-search"></i>
+  </div>
+
+  <div class="hamburger-menu">
+    <svg class="hamburger" width="30" height="30" viewBox="0 0 30 30">
+      <path class="line line-top" d="M0,9h30"/>
+      <path class="line line-center" d="M0,15h30"/>
+      <path class="line line-bottom" d="M0,21h30"/>
+    </svg>
+  </div>
+
+  <div class="navbar-button">
+    <a href="{{ 'event/events'|page }}">
+      {{ 'Calendar'|_ }}
+    </a>
+  </div>
+</nav>
+<div class="d-lg-none mobile-nav-bottom p-1 text-center btn-primary">
+  <a class="btn-primary text-decoration-none d-block w-100" href="{{ 'event/events'|page }}">
+    <i class="fa fa-calendar-alt"></i>
+    {{ 'Calendar'|_ }}
+  </a>
+</div>
