@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inspera Bodrum — Turkuaz | Eğitim Sunumu</title>
+<style>
+  :root{
+    --bg:#0c1418;
+    --surface:#12242a;
+    --surface2:#0f1d22;
+    --ink:#e8f0f0;
+    --muted:#9db4b4;
+    --turkuaz:#2dd4c8;
+    --gold:#d9b36b;
+    --accent:var(--turkuaz);
+    --serif:Georgia,'Times New Roman',serif;
+    --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    --mono:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    background:var(--bg);color:var(--ink);font-family:var(--sans);
+    overflow:hidden;
+  }
+  body[data-part="2"]{--accent:var(--gold)}
+
+  /* ---------- deck & slides ---------- */
+  #deck{position:fixed;inset:0}
+  .slide{
+    position:absolute;inset:0;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;
+    padding:clamp(24px,6vh,64px) clamp(20px,7vw,96px);
+    opacity:0;visibility:hidden;transform:translateX(28px);
+    transition:opacity .35s ease,transform .35s ease,visibility .35s;
+  }
+  .slide.active{opacity:1;visibility:visible;transform:translateX(0)}
+  .slide-inner{width:100%;max-width:1100px}
+
+  h1,h2,h3{font-family:var(--serif);font-weight:normal;letter-spacing:.02em}
+  h2{
+    font-size:clamp(1.5rem,3.6vw,2.4rem);color:var(--ink);
+    margin-bottom:clamp(16px,3.5vh,34px);
+    padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.12);
+    position:relative;
+  }
+  h2::after{
+    content:"";position:absolute;left:0;bottom:-1px;width:72px;height:2px;background:var(--accent);
+  }
+  .kicker{
+    font-family:var(--sans);font-size:clamp(.68rem,1.2vw,.8rem);letter-spacing:.28em;
+    text-transform:uppercase;color:var(--accent);margin-bottom:12px;
+  }
+
+  ul.b{list-style:none}
+  ul.b>li{
+    position:relative;padding-left:26px;
+    margin-bottom:clamp(9px,1.7vh,15px);
+    font-size:clamp(.92rem,1.75vw,1.16rem);line-height:1.55;color:var(--ink);
+  }
+  ul.b>li::before{
+    content:"—";position:absolute;left:0;color:var(--accent);
+  }
+  ul.b ul{list-style:none;margin-top:8px}
+  ul.b ul li{
+    position:relative;padding-left:22px;margin-bottom:6px;
+    font-size:clamp(.85rem,1.5vw,1.02rem);color:var(--muted);line-height:1.5;
+  }
+  ul.b ul li::before{content:"·";position:absolute;left:6px;color:var(--accent)}
+
+  strong{color:var(--accent);font-weight:600}
+  em{color:var(--muted)}
+
+  code,.path{
+    font-family:var(--mono);font-size:.86em;
+    background:rgba(45,212,200,.08);border:1px solid rgba(45,212,200,.28);
+    color:var(--turkuaz);border-radius:5px;padding:.1em .45em;white-space:nowrap;
+  }
+  body[data-part="2"] code,body[data-part="2"] .path{
+    background:rgba(217,179,107,.08);border-color:rgba(217,179,107,.32);color:var(--gold);
+  }
+
+  .note{
+    margin-top:clamp(14px,3vh,26px);padding:12px 16px;
+    border-left:3px solid var(--accent);background:var(--surface2);
+    font-style:italic;color:var(--muted);font-size:clamp(.82rem,1.4vw,.98rem);line-height:1.5;
+    border-radius:0 8px 8px 0;
+  }
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(20px,4vw,56px)}
+
+  /* flow (arrow steps) */
+  .flow{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+  .flow .step{
+    display:flex;align-items:flex-start;gap:14px;
+    background:var(--surface);border:1px solid rgba(255,255,255,.07);
+    border-radius:10px;padding:12px 16px;
+    font-size:clamp(.86rem,1.55vw,1.05rem);line-height:1.5;
+  }
+  .flow .num{
+    flex:none;width:1.7em;height:1.7em;border-radius:50%;
+    background:var(--accent);color:var(--bg);font-weight:700;font-size:.9em;
+    display:flex;align-items:center;justify-content:center;margin-top:.1em;
+  }
+
+  /* cover */
+  .cover{text-align:center}
+  .cover .brand{
+    font-family:var(--serif);font-size:clamp(2rem,6vw,4.2rem);line-height:1.12;
+  }
+  .cover .brand span{color:var(--turkuaz)}
+  .cover .sub{
+    margin-top:18px;font-size:clamp(.95rem,2vw,1.3rem);color:var(--muted);letter-spacing:.06em;
+  }
+  .cover .meta{
+    margin-top:10px;font-size:clamp(.8rem,1.5vw,1rem);color:var(--muted);
+  }
+  .cover .presenters{
+    margin-top:clamp(28px,6vh,52px);display:flex;gap:clamp(16px,4vw,40px);
+    justify-content:center;flex-wrap:wrap;
+  }
+  .cover .pcard{
+    border:1px solid rgba(255,255,255,.1);border-radius:12px;background:var(--surface);
+    padding:18px 30px;min-width:230px;
+  }
+  .cover .pcard .who{font-family:var(--serif);font-size:clamp(1.2rem,2.6vw,1.7rem)}
+  .cover .pcard .what{margin-top:6px;font-size:clamp(.78rem,1.3vw,.92rem);color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+  .cover .pcard.p1 .who{color:var(--turkuaz)}
+  .cover .pcard.p2 .who{color:var(--gold)}
+  .rule{width:88px;height:2px;background:var(--turkuaz);margin:26px auto 0}
+
+  /* divider */
+  .divider{text-align:center}
+  .divider .big{
+    font-family:var(--serif);font-size:clamp(1.9rem,5.5vw,3.6rem);letter-spacing:.12em;
+  }
+  .divider .who{color:var(--accent)}
+  .divider .topics{
+    margin-top:22px;color:var(--muted);font-size:clamp(.9rem,1.9vw,1.2rem);letter-spacing:.05em;
+  }
+
+  /* toc */
+  .toc a{
+    color:var(--ink);text-decoration:none;border-bottom:1px dotted rgba(255,255,255,.25);
+  }
+  .toc a:hover{color:var(--turkuaz);border-color:var(--turkuaz)}
+  .toc .part-label{
+    font-size:clamp(.7rem,1.2vw,.82rem);letter-spacing:.24em;text-transform:uppercase;
+    margin:clamp(14px,2.6vh,22px) 0 10px;
+  }
+  .toc .part-label.t1{color:var(--turkuaz)}
+  .toc .part-label.t2{color:var(--gold)}
+
+  /* ---------- chrome ---------- */
+  #progress{
+    position:fixed;top:0;left:0;height:3px;width:0;
+    background:var(--accent);z-index:50;transition:width .3s ease,background .3s ease;
+  }
+  #counter{
+    position:fixed;right:20px;bottom:16px;z-index:50;
+    font-family:var(--mono);font-size:.78rem;color:var(--muted);
+  }
+  #partbadge{
+    position:fixed;left:20px;bottom:14px;z-index:50;
+    font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--accent);border:1px solid var(--accent);
+    border-radius:999px;padding:5px 14px;opacity:.9;background:rgba(12,20,24,.7);
+    transition:color .3s,border-color .3s;
+  }
+  #partbadge:empty{display:none}
+  .navbtn{
+    position:fixed;top:50%;transform:translateY(-50%);z-index:60;
+    width:42px;height:42px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.18);background:rgba(18,36,42,.55);
+    color:var(--ink);font-size:1.05rem;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    transition:border-color .2s,color .2s;
+  }
+  .navbtn:hover{border-color:var(--accent);color:var(--accent)}
+  #prev{left:12px}
+  #next{right:12px}
+
+  @media (max-width:700px){
+    .grid2{grid-template-columns:1fr}
+    .navbtn{width:36px;height:36px}
+    code,.path{white-space:normal}
+  }
+</style>
+</head>
+<body data-part="cover">
+
+<div id="progress"></div>
+<div id="partbadge"></div>
+<div id="counter"></div>
+<button class="navbtn" id="prev" aria-label="Önceki">&#8592;</button>
+<button class="navbtn" id="next" aria-label="Sonraki">&#8594;</button>
+
+<main id="deck">
+
+<!-- 1 · Kapak -->
+<section class="slide cover" data-part="cover">
+  <div class="slide-inner">
+    <div class="kicker">Eğitim ve Devir Sunumu</div>
+    <div class="brand">Inspera Bodrum<br><span>Turkuaz Web Sitesi</span></div>
+    <div class="rule"></div>
+    <div class="sub">Frontend Görünüm · Backend Kullanımı · Talepler</div>
+    <div class="meta">www.insperabodrum.com &nbsp;·&nbsp; October CMS 4 / Laravel 12</div>
+    <div class="presenters">
+      <div class="pcard p1">
+        <div class="who">Ahmet</div>
+        <div class="what">Bölüm 1 · Detaylı Anlatım</div>
+      </div>
+      <div class="pcard p2">
+        <div class="who">Bilgin</div>
+        <div class="what">Bölüm 2 · Özet</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · Ajanda -->
+<section class="slide toc" data-part="cover">
+  <div class="slide-inner">
+    <div class="kicker">İçindekiler</div>
+    <h2>Ajanda</h2>
+    <div class="part-label t1">Bölüm 1 — Ahmet (Detaylı)</div>
+    <ul class="b">
+      <li><a href="#/4">1.1 Frontend sayfaların genel görünümü</a>
+        <ul>
+          <li><a href="#/4">Ana sayfalar, menü ve footer</a> · <a href="#/9">event listesi ve seanslar</a> · <a href="#/12">rezervasyon &amp; satın alma</a></li>
+          <li><a href="#/14">Kurs listesi</a> · <a href="#/15">sergi listesi</a> · <a href="#/16">post listesi</a></li>
+        </ul>
+      </li>
+      <li><a href="#/17">1.2 Backend kullanımı</a>
+        <ul>
+          <li><a href="#/18">Sayfa ve blok yönetimi</a> · <a href="#/20">menü</a> · <a href="#/21">event / kurs / sergi / post oluşturma</a></li>
+          <li><a href="#/27">Toplu tercüme</a> · <a href="#/28">otomatik SEO işlemleri</a></li>
+        </ul>
+      </li>
+      <li><a href="#/29">1.3 Talepler ve iletişim istekleri</a></li>
+    </ul>
+    <div class="part-label t2">Bölüm 2 — Bilgin (Özet)</div>
+    <ul class="b">
+      <li><a href="#/33">Üyelik &amp; site ayarları</a> · <a href="#/34">entegrasyonlar, API ve çoklu dil mimarisi</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 3 · Bölüm 1 ayracı -->
+<section class="slide divider" data-part="1">
+  <div class="slide-inner">
+    <div class="kicker">Bölüm 1</div>
+    <div class="big">AHMET <span class="who">· Detaylı Anlatım</span></div>
+    <div class="topics">Frontend Görünüm &nbsp;·&nbsp; Backend Kullanımı &nbsp;·&nbsp; Talepler ve İletişim</div>
+  </div>
+</section>
+
+<!-- ===== 1.1 FRONTEND ===== -->
+
+<!-- 4 -->
+<section class="slide" data-part="1">
+  <div class="slide-inner">
+    <div class="kicker">1.1 · Frontend</div>
+    <h2>Site Yapısına Kuşbakışı</h2>
+    <ul class="b">
+      <li>İki tür sayfa vardır: <strong>Boxes sayfaları</strong> (blok tabanlı, görsel editörle kurulur) ve <strong>CMS sayfaları</strong> (hazır işlevsel şablonlar).</li>
+      <li>Boxes sayfaları: <code>/</code> (ana sayfa) · <code>/art</code> · <code>/art/art-space</code> · <code>/art/art-academy</code> · <code>/for-inspiration</code></li>
+      <li>Blog: <code>/blog</code> → kategori sayfaları → yazı detayı <code>/blog/post/:slug/:id</code></li>
+      <li>Etkinlik: <code>/events</code> · detay <code>/event/:seo_url/:id</code> · teşekkür <code>/booking/thank-you/:id/:code</code></li>
+      <li>Hesap: <code>/login</code> · <code>/register</code> · <code>/forgot-password</code> · <code>/account</code></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-part="1">
+  <div class="slide-inner">
+    <div class="kicker">1.1 · Frontend</div>
+    <h2>Ana Sayfa Blok Dizilimi</h2>
+    <div class="flow">
+      <div class="step"><span class="num">1</span><span><strong>Hero slider (intro)</strong> — büyük tanıtım slaytları</span></div>
+      <div class="step"><span class="num">2</span><span><strong>Yaklaşan etkinlikler</strong> — etkinlik listesi bloğu</span></div>
+      <div class="step"><span class="num">3</span><span><strong>CTA</strong> — çağrı alanı (ör. "Pop Up Karma Sergi")</span></div>
+      <div class="step"><span class="num">4</span><span><strong>Koleksiyonlar</strong> — sanat koleksiyonları</span></div>
+      <div class="step"><span class="num">5</span><span><strong>Haberler</strong> — son blog yazıları</span></div>
+      <div class="step"><span class="num">6</span><span><strong>İlham (inspiration)</strong> — ilham içerikleri</span></div>
+    </div>
+    <div class="note">Bu blokların tamamı admin'deki Boxes editöründen sıralanır ve düzenlenir (bkz. Backend bölümü).</div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-part="1">
+  <div class="slide-inner">
+    <div class="kicker">1.1 · Frontend</div>
+    <h2>Ana Menü ve Üst Bar</h2>
+    <ul class="b">
+      <li>Ana menü bir <strong>Tailor menüsüdür</strong>: slug <code>top-menu</code> — performans için önbellekli (cached) bileşenle çizilir.</li>
+      <li>Masaüstünde <strong>2 seviyeli açılır menü</strong>, mobilde <strong>akordeon</strong> yan menü.</li>
+      <li>Üst barda ayrıca:
+        <ul>
+          <li><strong>Dil değiştirici</strong> (site/dil seçimi)</li>
+          <li>Giriş / profil ikonu ve arama</li>
+          <li><strong>"Calendar"</strong> butonu → doğrudan <code>/events</code> sayfasına gider</li>
+        </ul>
+      </li>
+      <li>Menü içeriği koddan değil, admin'deki <strong>Menus</strong> ekranından yönetilir.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-part="1">
+  <div class="slide-inner">
+    <div class="kicker">1.1 · Frontend</div>
+    <h2>Footer Linkleri</h2>
+    <ul class="b">
+      <li><strong>"About Museum"</strong> kolonu: <code>about-footer</code> slug'lı Tailor menüsünden gelir — linkler admin'den değiştirilir.</li>
+      <li><strong>"Connect Us"</strong>: sosyal medya linkleri (X, LinkedIn, Instagram, Facebook, YouTube) — site ayarlarından beslenir.</li>
+      <li><strong>"Visit Us Now"</strong>: adres ve telefon — yine site ayarlarından.</li>
+      <li><strong>Bülten (newsletter)</strong> abonelik kutusu — gönderimler admin'de form kayıtlarına düşer.</li>
+      <li>Telif satırı: <em>© {yıl} / Inspera Bodrum | Frame Bodrum İş. Yön. ve Tic. A.Ş.</em></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-part="1">
+  <div class="slide-inner">
+    <div class="kicker">1.1 · Frontend</div>
+    <h2>Ana Menü Sayfaları (Boxes)</h2>
+    <ul class="b">
+      <li><code>/art</code> — sanat ana sayfası</li>
+      <li><code>/art/art-space</code> — <strong>sergi odaklı</strong> sayfa; sergi/etkinlik blokları burada yer alır</li>
+      <li><code>/art/art-academy</code> — <strong>kurs odaklı</strong> sayfa; kurs/atölye blokları burada yer alır</li>
+      <li><code>/for-inspiration</code> — ilham içerikleri sayfası</li>
+      <li>Hepsi aynı blok kütüphanesiyle kuruludur; içerik ve dizilim admin'den serbestçe değiştirilebilir.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-part="1">
+  <div class="slide-inner">
+    <div class="kicker">1.1 · Frontend</div>
+    <h2>Etkinlik Listesi — <code>/events</code></h2>
+    <ul class="b">
+      <li>Canlı filtrelemeli modern bir uygulamadır (Vue 3) — sayfa yenilenmeden sonuçlar güncellenir.</li>
+      <li>Filtreler:
+        <ul>
+          <li><strong>Ay takvim şeridi</strong> — tarihe göre gezinme</li>
+          <li><strong>Etkinlik alanı</strong> (mekân / venue)</li>
+          <li><strong>Kategori</strong></li>
+          <li>Serbest <strong>metin araması</strong></li>
+          <li><strong>Geçmiş / gelecek</strong> etkinlik ayrımı</li>
+        </ul>
+      </li>
+      <li>Her kart etkinlik detayına gider: <code>/event/:seo_url/:id</code></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-part="1">
+  <div class="slide-inner">
+    <div class="kicker">1.1 · Frontend</div>
+    <h2>Seanslı Etkinlikler</h2>
+    <ul class="b">
+      <li>Seans mantığı = <strong>etkinlik çoğaltma</strong>: her seans, ayrı tarihli bağımsız bir etkinlik kaydıdır.</li>
+      <li>Kardeş seansları <strong>Grup Kodu</strong> (<code>group_key</code>) birbirine bağlar.</li>
+      <li>Böylece aynı etkinliğin farklı gün/saat seçenekleri tek grup altında toplanır.</li>
+      <li>Seanslar admin'deki <strong>"Çoğalt"</strong> aracıyla toplu üretilir — detayı Backend bölümünde göreceğiz.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-part="1">
+  <div class="slide-inner">
+    <div class="kicker">1.1 · Frontend</div>
+    <h2>Etkinlik Detayı: İki Rezervasyon Yolu</h2>
+    <ul class="b">
+      <li><strong>Yol A — Dış bilet satışı:</strong> etkinlikte <code>booking_url</code> doluysa sayfada <strong>"Book now"</strong> butonu görünür → ziyaretçi dış bilet sağlayıcısına (ör. bilet sitesi) yönlenir.</li>
+      <li><strong>Yol B — Site içi rezervasyon formu:</strong> <code>booking_url</code> boşsa form açılır:
+        <ul>
+          <li>Ad, soyad, e-posta, telefon, not, gizlilik onayı</li>
+        </ul>
+      </li>
+      <li><strong>Kontenjan</strong> (capacity) kontrolü otomatik uygulanır — dolu etkinliğe talep alınmaz.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-part="1">
+  <div class="slide-inner">
+    <div class="kicker">1.1 · Frontend</div>
+    <h2>Rezervasyon Akışı (Yol B) Adım Adım</h2>
+    <div class="flow">
+      <div class="step"><span class="num">1</span><span>Ziyaretçi formu gönderir → <strong>rezervasyon talebi</strong> oluşur (durum: <em>beklemede</em>)</span></div>
+      <div class="step"><span class="num">2</span><span>Ziyaretçiye ve mekâna otomatik <strong>e-posta</strong> gider; mekân mailinde <strong>tek tıkla Onayla / Reddet</strong> linkleri vardır</span></div>
+      <div class="step"><span class="num">3</span><span>Ziyaretçi teşekkür sayfasına yönlenir: <code>/booking/thank-you/:id/:code</code></span></div>
+      <div class="step"><span class="num">4</span><span>Admin (veya maildeki link) onaylar → talep <strong>kesin rezervasyona</strong> dönüşür</span></div>
+      <div class="step"><span class="num">5</span><span>Sonuç her durumda ziyaretçiye e-posta ile bildirilir (onay / red şablonları)</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-part="1">
+  <div class="slide-inner">
+    <div class="kicker">1.1 · Frontend</div>
+    <h2>"Satın Alma" Adımlarının Gerçeği</h2>
+    <ul class="b">
+      <li>Sitede <strong>sepet, ödeme adımı veya ödeme altyapısı yoktur</strong>.</li>
+      <li>Satın alma = <code>booking_url</code> üzerinden <strong>dış bilet sitesine yönlendirme</strong> ("Book now").</li>
+      <li>Site içi akış yalnızca <strong>rezervasyon talebi + onay</strong> modelidir; ücret tahsilatı yapılmaz.</li>
+      <li>Admin tarafındaki ödeme yöntemi / ödeme durumu alanları <strong>elle işlenen bilgi alanlarıdır</strong>.</li>
+    </ul>
+    <div class="note">Sunumda net söylenmeli: "Ödeme bizde değil, bilet sağlayıcısında gerçekleşir."</div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-part="1">
+  <div class="slide-inner">
+    <div class="kicker">1.1 · Frontend</div>
+    <h2>Kurs Listesi</h2>
+    <ul class="b">
+      <li>Kurslar <strong>ayrı bir modül değildir</strong>: <strong>"Etkinlik Türü = Kurs"</strong> olan etkinliklerdir.</li>
+      <li>Listeleme yolları:
+        <ul>
+          <li><code>/events</code> üzerinde tür / kategori filtresiyle</li>
+          <li><code>/art/art-academy</code> sayfasındaki "yaklaşan etkinlikler" bloklarıyla</li>
+        </ul>
+      </li>
+      <li>Kurs detayı = standart etkinlik detay sayfası — tarih, kontenjan ve rezervasyon akışı aynıdır.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-part="1">
+  <div class="slide-inner">
+    <div class="kicker">1.1 · Frontend</div>
+    <h2>Sergi Listesi</h2>
+    <ul class="b">
+      <li>Sergiler de aynı modeldedir: <strong>"Etkinlik Türü = Sergi"</strong> olan etkinlikler.</li>
+      <li><code>/art/art-space</code> sayfasındaki etkinlik bloklarında ve <code>/events</code> filtrelerinde görünürler.</li>
+      <li>Tarih aralığı, mekân (etkinlik alanı) ve galeri görselleri etkinlik kaydından gelir.</li>
+      <li>Öne çıkarma gerekiyorsa "Etiketli Eventler" (featured / hero) mekanizması kullanılır.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-part="1">
+  <div class="slide-inner">
+    <div class="kicker">1.1 · Frontend</div>
+    <h2>Post (Blog) Listesi</h2>
+    <ul class="b">
+      <li>Blog; <strong>yazılar, kategoriler ve yazarlar</strong>dan oluşur (Tailor tabanlı yapı).</li>
+      <li>Gezinme: <code>/blog</code> liste → kategori sayfaları → yazı detayı <code>/blog/post/:slug/:id</code></li>
+      <li><strong>Taslak (draft)</strong> desteği vardır; yazı hazır olunca yayınlanır.</li>
+      <li><strong>Çoklu dil</strong>: her dil için ayrı içerik sürümü tutulur.</li>
+      <li>Ana sayfadaki "Haberler" bloğu son yazıları otomatik çeker.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== 1.2 BACKEND ===== -->
+
+<!-- 17 -->
+<section class="slide" data-part="1">
+  <div class="slide-inner">
+    <div class="kicker">1.2 · Backend</div>
+    <h2>Admin Paneline Genel Bakış</h2>
+    <ul class="b">
+      <li>Giriş adresi: <code>/admin</code></li>
+      <li>Ana menüler:
+        <ul>
+          <li><strong>Content</strong> — Boxes sayfa editörü</li>
+          <li><strong>Menus</strong> — site menüleri</li>
+          <li><strong>Etkinlikler</strong> — event / kurs / sergi yönetimi</li>
+          <li><strong>Rezervasyon</strong> — talepler ve kesin rezervasyonlar</li>
+          <li><strong>Blog</strong> — yazılar · <strong>MagicForms</strong> — form kayıtları · <strong>Ayarlar</strong></li>
+        </ul>
+      </li>
+      <li>Formların üst kısmında <strong>dil bayrak barı</strong>: içerikleri dil dil doldurmak için kullanılır.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 18 -->
+<section class="slide" data-part="1">
+  <div class="slide-inner">
+    <div class="kicker">1.2 · Backend</div>
+    <h2>Sayfa Oluşturma ve Düzenleme (Boxes)</h2>
+    <div class="flow">
+      <div class="step"><span class="num">1</span><span>Admin → <strong>Content</strong> → görsel sayfa editörü açılır</span></div>
+      <div class="step"><span class="num">2</span><span>Yeni sayfa oluştur veya mevcut sayfayı seç</span></div>
+      <div class="step"><span class="num">3</span><span>Kütüphaneden <strong>blok ekle</strong>, sırala, içeriği doldur — <strong>canlı önizleme</strong> ile</span></div>
+      <div class="step"><span class="num">4</span><span>Sayfa bazlı <strong>SEO alanlarını</strong> doldur: meta title / description, canonical, robots, OG etiketleri</span></div>
+      <div class="step"><span class="num">5</span><span><strong>Yayınla</strong> — değişiklik anında sitede</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 19 -->
+<section class="slide" data-part="1">
+  <div class="slide-inner">
+    <div class="kicker">1.2 · Backend</div>
+    <h2>Blok Kütüphanesi (20+ blok)</h2>
+    <div class="grid2">
+      <ul class="b">
+        <li>Hero slider (intro)</li>
+        <li>Etkinlik listesi</li>
+        <li>Haberler (blog)</li>
+        <li>Koleksiyonlar · İlham</li>
+        <li>CTA · Yarım-arkaplan CTA</li>
+        <li>Carousel · Items slider</li>
+        <li>Galeri · Kartlar</li>
+      </ul>
+      <ul class="b">
+        <li>Akordeon · Alıntılar · İstatistikler</li>
+        <li>Metin · Görsel · %50 metin %50 görsel</li>
+        <li>Başlık + buton · Header</li>
+        <li>İletişim formu · Serbest HTML</li>
+        <li><strong>Yapı blokları:</strong> section / column</li>
+        <li><strong>Mixin'ler:</strong> arkaplan, başlık, buton, boşluk vb. ortak ayarlar</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 20 -->
+<section class="slide" data-part="1">
+  <div class="slide-inner">
+    <div class="kicker">1.2 · Backend</div>
+    <h2>Menü Oluşturma</h2>
+    <ul class="b">
+      <li>Admin → <strong>Menus</strong></li>
+      <li>Menü = <strong>slug</strong> (ör. <code>top-menu</code>, <code>about-footer</code>) + <strong>iç içe öğeler</strong>.</li>
+      <li>Her öğede:
+        <ul>
+          <li>Başlık + <strong>sayfa seçici</strong> (page finder) veya dış link</li>
+          <li>CSS class · gizleme seçeneği</li>
+          <li>Sitemap <strong>priority / changefreq</strong> değerleri</li>
+          <li>Alt öğe (nesting) desteği — açılır menüler böyle kurulur</li>
+        </ul>
+      </li>
+      <li>Kaydedince menü önbelleği otomatik temizlenir; site anında güncellenir.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 21 -->
+<section class="slide" data-part="1">
+  <div class="slide-inner">
+    <div class="kicker">1.2 · Backend</div>
+    <h2>Etkinlikler Menüsü — Harita</h2>
+    <div class="grid2">
+      <ul class="b">
+        <li><strong>Etkinlik Takvimi</strong> — takvim görünümü</li>
+        <li><strong>Etkinlikler</strong> — liste / yeni oluştur</li>
+        <li><strong>Etkinlik Alanları</strong> — mekânlar (venue)</li>
+        <li><strong>Etkinlik Türleri</strong> — <em>Kurs ve Sergi türleri burada tanımlanır</em></li>
+      </ul>
+      <ul class="b">
+        <li><strong>Kategoriler</strong> — türe bağlı kategoriler</li>
+        <li><strong>Etiketli Eventler</strong> — featured / bestseller / hero seçimi</li>
+        <li><strong>Yorumlar</strong> — ziyaretçi yorumu moderasyonu</li>
+        <li><strong>Ayarlar</strong> — işletme &amp; e-posta şablonları</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 22 -->
+<section class="slide" data-part="1">
+  <div class="slide-inner">
+    <div class="kicker">1.2 · Backend</div>
+    <h2>Etkinlik Formu Alanları</h2>
+    <div class="grid2">
+      <ul class="b">
+        <li>Başlık — <strong>slug otomatik üretilir</strong></li>
+        <li><code>booking_url</code> — dış bilet linki</li>
+        <li><strong>Grup Kodu</strong> — seans gruplama</li>
+        <li>Tür → kategori · Etkinlik alanı</li>
+        <li>Başlangıç / bitiş tarihleri · Fiyat</li>
+        <li>Hedef kitle · <strong>Kontenjan</strong></li>
+      </ul>
+      <ul class="b">
+        <li>Kapak görseli · <strong>galeri (en fazla 10)</strong></li>
+        <li><strong>PDF etkinlik kılavuzu</strong></li>
+        <li>Zengin açıklama + <strong>"varsayılan açıklamayı ekle"</strong> butonu</li>
+        <li>Etkinlik bazlı meta (SEO) alanları</li>
+        <li>Durum: yayında / taslak</li>
+        <li>Kısayol: <strong>mevcut etkinlikten kopyala</strong></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 23 -->
+<section class="slide" data-part="1">
+  <div class="slide-inner">
+    <div class="kicker">1.2 · Backend</div>
+    <h2>"Çoğalt": Seans Üretimi</h2>
+    <div class="flow">
+      <div class="step"><span class="num">1</span><span>Etkinlik formunda <strong>Çoğalt</strong> aracını aç</span></div>
+      <div class="step"><span class="num">2</span><span>Tabloya tekrar eklenebilir <strong>başlangıç / bitiş tarih-saat</strong> satırları gir</span></div>
+      <div class="step"><span class="num">3</span><span>Kaydet — her satır için etkinliğin <strong>tam kopyası</strong> oluşur: görseller, PDF ve <strong>çeviriler dahil</strong></span></div>
+      <div class="step"><span class="num">4</span><span>Kopyalar aynı <strong>Grup Kodu</strong> ile bağlanır → sitede "seanslar" olarak görünür</span></div>
+    </div>
+    <div class="note">Tek etkinlik girip 10 seansı dakikalar içinde üretmenin yolu budur — içerik ve çeviri tekrar girilmez.</div>
+  </div>
+</section>
+
+<!-- 24 -->
+<section class="slide" data-part="1">
+  <div class="slide-inner">
+    <div class="kicker">1.2 · Backend</div>
+    <h2>Kurs Oluşturma</h2>
+    <ul class="b">
+      <li>Kurs = etkinlik oluştur + <strong>Etkinlik Türü: Kurs</strong> seç.</li>
+      <li>Diğer her şey standart etkinlik akışıdır: tarih, fiyat, kontenjan, rezervasyon, PDF kılavuz.</li>
+      <li>Çok oturumlu kurslar için <strong>Çoğalt</strong> ile seansları üret.</li>
+      <li><code>/art/art-academy</code> sayfasındaki bloklar yeni kursu <strong>otomatik listeler</strong> — ekstra işlem gerekmez.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 25 -->
+<section class="slide" data-part="1">
+  <div class="slide-inner">
+    <div class="kicker">1.2 · Backend</div>
+    <h2>Sergi Oluşturma</h2>
+    <ul class="b">
+      <li>Sergi = etkinlik oluştur + <strong>Etkinlik Türü: Sergi</strong> seç.</li>
+      <li><strong>Uzun tarih aralığı</strong> ve doğru <strong>Etkinlik Alanı</strong> (mekân) seçimi önemlidir.</li>
+      <li>Galeriye sergi görselleri eklenir (en fazla 10).</li>
+      <li>İstenirse <strong>Etiketli Eventler</strong> ile ana sayfada / hero alanında öne çıkarılır.</li>
+      <li><code>/art/art-space</code> bloklarında ve <code>/events</code> filtresinde otomatik görünür.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 26 -->
+<section class="slide" data-part="1">
+  <div class="slide-inner">
+    <div class="kicker">1.2 · Backend</div>
+    <h2>Post (Blog Yazısı) Oluşturma</h2>
+    <ul class="b">
+      <li>Admin → <strong>Blog → Posts</strong></li>
+      <li>Başlık, içerik, kapak görseli girilir; <strong>kategori</strong> ve <strong>yazar</strong> atanır.</li>
+      <li><strong>Taslak</strong> olarak kaydedilir → hazır olunca yayınlanır.</li>
+      <li>Blog genel ayarları tek yerden yönetilir (Blog → Settings).</li>
+      <li>Çoklu dil: bayrak barından dil değiştirip her dil için içerik girilir.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 27 -->
+<section class="slide" data-part="1">
+  <div class="slide-inner">
+    <div class="kicker">1.2 · Backend</div>
+    <h2>Tercüme İşlemleri</h2>
+    <ul class="b">
+      <li>Form üstündeki <strong>bayrak barı</strong> ile dil değiştirilir → alanlar o dilde doldurulur.</li>
+      <li>Çevirisi girilmeyen alanlar <strong>varsayılan dile düşer (fallback)</strong> — site asla boş görünmez.</li>
+      <li>Arayüz metinleri (buton, etiket vb.): RainLab mesaj yöneticisi → <code>/admin/rainlab/translate/messages</code></li>
+      <li><strong>"Toplu tercüme"nin karşılığı:</strong> Çoğalt işlemi <strong>çevirileri de kopyalar</strong> — bir kez çevir, tüm seanslara taşınır.</li>
+    </ul>
+    <div class="note">Otomatik / makine çevirisi yoktur; her dil için giriş elle yapılır. "Toplu" olan, çevirilerin çoğaltmayla taşınmasıdır.</div>
+  </div>
+</section>
+
+<!-- 28 -->
+<section class="slide" data-part="1">
+  <div class="slide-inner">
+    <div class="kicker">1.2 · Backend</div>
+    <h2>Otomatik SEO İşlemleri</h2>
+    <ul class="b">
+      <li>Başlıktan <strong>otomatik slug</strong> (<code>seo_url</code>) üretimi — elle uğraşmaya gerek yok.</li>
+      <li>Etkinlik başına ve <strong>dil başına</strong> meta title / description alanları.</li>
+      <li>Boxes sayfa SEO'su: meta, canonical, robots, <strong>OG (paylaşım) etiketleri</strong>.</li>
+      <li>Menü öğesi başına sitemap <strong>priority / changefreq</strong>; <code>robots.txt</code> site içinden yönetilir.</li>
+    </ul>
+    <div class="note">Yapay zekâ ile SEO metni üretimi yoktur; "otomatik" olan slug üretimi ve hazır meta altyapısıdır.</div>
+  </div>
+</section>
+
+<!-- ===== 1.3 TALEPLER ===== -->
+
+<!-- 29 -->
+<section class="slide" data-part="1">
+  <div class="slide-inner">
+    <div class="kicker">1.3 · Talepler ve İletişim</div>
+    <h2>Talepler (Rezervasyon Talepleri)</h2>
+    <ul class="b">
+      <li>Admin → <strong>Rezervasyon → Talepler</strong></li>
+      <li>Liste kolonları: etkinlik · etkinlik tarihi · kullanıcı · ad-soyad · e-posta · telefon · not · <strong>durum</strong></li>
+      <li>İşlemler:
+        <ul>
+          <li><strong>Onayla / Reddet</strong> — sonuç ziyaretçiye otomatik e-posta ile gider</li>
+          <li>Kayıt bazlı <strong>işlem geçmişi (log)</strong></li>
+          <li><strong>Excel dışa aktarım</strong></li>
+        </ul>
+      </li>
+      <li>Yeni gelen talepler listede <strong>vurgulu satırla</strong> dikkat çeker.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 30 -->
+<section class="slide" data-part="1">
+  <div class="slide-inner">
+    <div class="kicker">1.3 · Talepler ve İletişim</div>
+    <h2>Rezervasyon Takvimi ve Manuel Kayıt</h2>
+    <ul class="b">
+      <li><strong>Rezervasyon takvimi</strong>: onaylı rezervasyonların takvim görünümü.</li>
+      <li><strong>Bookings</strong> listesi: kesinleşmiş tüm rezervasyonlar.</li>
+      <li>Telefonla / yüz yüze gelen talepler için <strong>manuel rezervasyon oluşturma</strong> ekranı vardır.</li>
+      <li>Kontenjan durumu etkinlik bazında otomatik takip edilir.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 31 -->
+<section class="slide" data-part="1">
+  <div class="slide-inner">
+    <div class="kicker">1.3 · Talepler ve İletişim</div>
+    <h2>İletişim İstekleri (Form Kayıtları)</h2>
+    <ul class="b">
+      <li>Admin → MagicForms → <strong>Records</strong> (<code>/admin/blakejones/magicforms/records</code>)</li>
+      <li>Tüm form gönderimleri tek listede; yeni kayıtlar <strong>okunmamış rozeti</strong> ile görünür.</li>
+      <li><strong>CSV / Excel</strong> dışa aktarım desteklenir.</li>
+      <li>Kaynaklar:
+        <ul>
+          <li>Sayfalardaki <strong>iletişim formu bloğu</strong> (konu, ad, e-posta, telefon, mesaj, onay)</li>
+          <li>Footer'daki <strong>bülten (newsletter)</strong> formu</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== BÖLÜM 2 ===== -->
+
+<!-- 32 -->
+<section class="slide divider" data-part="2">
+  <div class="slide-inner">
+    <div class="kicker">Bölüm 2</div>
+    <div class="big">BİLGİN <span class="who">· Özet</span></div>
+    <div class="topics">Üyelik &nbsp;·&nbsp; Ayarlar &nbsp;·&nbsp; Entegrasyonlar &nbsp;·&nbsp; API &nbsp;·&nbsp; Çoklu Dil Mimarisi</div>
+  </div>
+</section>
+
+<!-- 33 -->
+<section class="slide" data-part="2">
+  <div class="slide-inner">
+    <div class="kicker">Bölüm 2 · Özet</div>
+    <h2>Üyelik ve Site Ayarları</h2>
+    <ul class="b">
+      <li>Kullanıcı hesapları / üyelik + <strong>Google ve Facebook ile giriş</strong>.</li>
+      <li>İşletme ayarları: adres, telefon, <strong>WhatsApp</strong>, çalışma saatleri, harita, sosyal medya linkleri.</li>
+      <li>Uyarı (alert) e-postaları · <strong>varsayılan etkinlik açıklama şablonu</strong> · durum bazlı rezervasyon e-posta şablonları.</li>
+      <li>Çerez onayı (cookie consent) ve <strong>GTM</strong> (Google Tag Manager) entegrasyonu.</li>
+    </ul>
+    <div class="note">Bu başlıkların detayı Bilgin'in sunumunda ele alınacaktır.</div>
+  </div>
+</section>
+
+<!-- 34 -->
+<section class="slide" data-part="2">
+  <div class="slide-inner">
+    <div class="kicker">Bölüm 2 · Özet</div>
+    <h2>Entegrasyonlar ve Mimari</h2>
+    <ul class="b">
+      <li><strong>QR kod yöneticisi</strong>: <code>/qr/{code}</code> yönlendirme + tıklama / IP takibi.</li>
+      <li><strong>FluentCRM</strong>: kullanıcı ve rezervasyon verilerinin CRM'e aktarımı.</li>
+      <li>Etkinlik <strong>yorumlarının</strong> moderasyonu (onayla / reddet).</li>
+      <li><strong>Public JSON API</strong>: <code>GET /swordbros/api/search</code> — filtreli etkinlik sorgusu (dokümantasyon: README.md).</li>
+      <li><strong>Multisite / çoklu dil</strong> mimarisi: her dil ayrı site kaydı, içerikler dil bazında.</li>
+    </ul>
+    <div class="note">Bu başlıkların detayı Bilgin'in sunumunda ele alınacaktır.</div>
+  </div>
+</section>
+
+<!-- 35 · Kapanış -->
+<section class="slide cover" data-part="2">
+  <div class="slide-inner">
+    <div class="kicker">Kapanış</div>
+    <div class="brand">Sorular?</div>
+    <div class="rule" style="background:var(--gold)"></div>
+    <div class="sub">Teşekkürler — Inspera Bodrum ekibi</div>
+    <div class="meta" style="margin-top:22px">
+      Kaynaklar: &nbsp;<code>/admin</code>&nbsp; · &nbsp;README.md (API dokümantasyonu)&nbsp; · &nbsp;www.insperabodrum.com
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var total=slides.length;
+  var progress=document.getElementById('progress');
+  var counter=document.getElementById('counter');
+  var badge=document.getElementById('partbadge');
+  var cur=-1;
+
+  function labelFor(part){
+    if(part==='1')return 'Bölüm 1 — Ahmet';
+    if(part==='2')return 'Bölüm 2 — Bilgin';
+    return '';
+  }
+  function show(n,updateHash){
+    n=Math.max(0,Math.min(total-1,n));
+    if(n===cur)return;
+    if(cur>=0)slides[cur].classList.remove('active');
+    slides[n].classList.add('active');
+    cur=n;
+    var part=slides[n].getAttribute('data-part')||'cover';
+    document.body.setAttribute('data-part',part);
+    badge.textContent=labelFor(part);
+    counter.textContent=(n+1)+' / '+total;
+    progress.style.width=((n+1)/total*100)+'%';
+    if(updateHash!==false){
+      try{history.replaceState(null,'','#/'+(n+1));}catch(e){location.hash='#/'+(n+1);}
+    }
+  }
+  function fromHash(){
+    var m=location.hash.match(/^#\/(\d+)/);
+    return m?parseInt(m[1],10)-1:0;
+  }
+
+  document.addEventListener('keydown',function(e){
+    if(e.altKey||e.ctrlKey||e.metaKey)return;
+    switch(e.key){
+      case 'ArrowRight':case 'ArrowDown':case ' ':case 'PageDown':
+        e.preventDefault();show(cur+1);break;
+      case 'ArrowLeft':case 'ArrowUp':case 'PageUp':
+        e.preventDefault();show(cur-1);break;
+      case 'Home':e.preventDefault();show(0);break;
+      case 'End':e.preventDefault();show(total-1);break;
+    }
+  });
+
+  document.getElementById('next').addEventListener('click',function(e){e.stopPropagation();show(cur+1);});
+  document.getElementById('prev').addEventListener('click',function(e){e.stopPropagation();show(cur-1);});
+
+  document.getElementById('deck').addEventListener('click',function(e){
+    var t=e.target;
+    while(t&&t!==document.body){
+      if(t.tagName==='A'||t.tagName==='BUTTON')return;
+      t=t.parentNode;
+    }
+    if(e.clientX>window.innerWidth/3)show(cur+1);else show(cur-1);
+  });
+
+  window.addEventListener('hashchange',function(){show(fromHash(),false);});
+
+  show(fromHash(),false);
+})();
+</script>
+</body>
+</html>
